@@ -9,7 +9,7 @@ export default {
     initialDeadline:
       "Initial registration/verification **within 7 days** after release/placement or arrival in Texas; see [Art. 62.053](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.62.htm#62.053) and [Art. 62.051(a)](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.62.htm#62.051).",
     verificationCadence:
-      "**Annual** birthday-window verification for most; **every 90 days** if you have **two+ sexually violent offense** convictions/deferreds; **every 30 days** if **civilly committed**; see [Art. 62.058](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.62.htm#62.058) and DPS guide.",
+      "**Annual** birthday-window verification for most; **every 90 days** if you have **two+ sexually violent offense** convictions/deferreds from different criminal transactions; **every 30 days** if civilly committed outside a commitment center; **annually** if residing at a commitment center; see [Art. 62.058](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.62.htm#62.058) and DPS guide.",
     primaryMethod:
       "**In person** with local law enforcement; mail verification may be used only as directed. DPS maintains the statewide database and public site. See [DPS program page](https://www.dps.texas.gov/section/crime-records/texas-sex-offender-registration-program).",
     topGotchas: [
@@ -40,8 +40,8 @@ export default {
 
   verificationInPerson: [
     "**Annual window:** once each year **30 days before to 30 days after** your birthday (most registrants). See [Art. 62.058](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.62.htm#62.058).",
-    "**Quarterly:** if you have **two+ sexually violent offense** convictions/deferreds, report **every 90 days** (7-day grace each side). See [Art. 62.058(a)](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.62.htm#62.058).",
-    "**Civilly committed:** verify **every 30 days**. See DPS guide and [Art. 62.202](https://statutes.capitol.texas.gov/Docs/HS/htm/HS.841.htm) cross-refs noted by DPS."
+    "**Quarterly:** if you have **two+ sexually violent offense** convictions/deferreds from different criminal transactions, report **every 90 days** (7-day grace each side). See [Art. 62.058(a)](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.62.htm#62.058).",
+    "**Civilly committed:** verify **annually** if residing at a civil commitment center or **every 30 days** otherwise. See [Art. 62.202](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.62.htm#62.202)."
   ],
 
   residencyPresence:
@@ -154,10 +154,10 @@ export default {
   },
 
 highlights: {
-  residency: "Texas enforces **1,000-foot residential exclusion zones** near schools, playgrounds, and child-care facilities under [Tex. Code Crim. Proc. art. 62.301](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.62.htm#62.301), and municipalities may add local zones under [Tex. Local Gov’t Code § 341.906](https://statutes.capitol.texas.gov/Docs/LG/htm/LG.341.htm#341.906).",
-  presence: "Certain individuals may not **loiter or be present** near places where children gather as restricted by [Tex. Code Crim. Proc. art. 62.102](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.62.htm#62.102).",
+  residency: "Texas has no blanket statewide 1,000-foot residential exclusion zone for all registrants. Municipal ordinances and applicable supervision conditions may impose restrictions; see [Tex. Local Gov’t Code § 341.906](https://statutes.capitol.texas.gov/Docs/LG/htm/LG.341.htm#341.906) and [Tex. Code Crim. Proc. art. 42A.453](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.42A.htm#42A.453). Verify applicable local rules and supervision conditions.",
+  presence: "Local ordinances and applicable probation or parole conditions may restrict presence near places where children commonly gather. See [Tex. Local Gov’t Code § 341.906](https://statutes.capitol.texas.gov/Docs/LG/htm/LG.341.htm#341.906), [Tex. Code Crim. Proc. art. 42A.453](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.42A.htm#42A.453), and [Gov’t Code § 508.187](https://statutes.capitol.texas.gov/Docs/GV/htm/GV.508.htm#508.187).",
   duration: "Registration is **either 10 years or for life**, depending on the offense; see [Tex. Code Crim. Proc. art. 62.101](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.62.htm#62.101).",
-  tiering: "Texas has a **two-level framework**: 10-year registrants must verify **annually**, while lifetime registrants must verify **every 90 days**; see [Tex. Code Crim. Proc. arts. 62.058 & 62.101](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.62.htm) and the [DPS Sex Offender Registry Overview](https://www.dps.texas.gov/section/crime-records-service/sex-offender-registry-program)."
+  tiering: "Registration duration and verification frequency are separate. Most registrants, including many lifetime registrants, verify **annually**; qualifying repeat sexually violent offenses from different criminal transactions require **90-day** verification. Civilly committed individuals follow separate rules under [Art. 62.202](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.62.htm#62.202): annual verification at a civil commitment center and 30-day verification outside one. See [Arts. 62.058 and 62.101](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.62.htm)."
 },
 
   plainLanguage: {
@@ -182,7 +182,7 @@ highlights: {
     },
     verificationInPerson: {
       summary: [
-        "Annual **birthday-window** for most; **every 90 days** for certain repeat sexually violent offenses; **every 30 days** if civilly committed."
+        "Annual **birthday-window** for most; **every 90 days** for certain repeat sexually violent offenses; **every 30 days** if civilly committed outside a commitment center (annual verification at a center)."
       ],
       validationNote:
         "See [Art. 62.058](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.62.htm#62.058) and DPS guidance."
