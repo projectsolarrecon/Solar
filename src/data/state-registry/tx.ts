@@ -9,7 +9,7 @@ export default {
     initialDeadline:
       "Initial registration/verification **within 7 days** after release/placement or arrival in Texas; see [Art. 62.053](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.62.htm#62.053) and [Art. 62.051(a)](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.62.htm#62.051).",
     verificationCadence:
-      "**Annual** birthday-window verification for most; **every 90 days** if you have **two+ sexually violent offense** convictions/deferreds from different criminal transactions; **every 30 days** if civilly committed outside a commitment center; **annually** if residing at a commitment center; see [Art. 62.058](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.62.htm#62.058) and DPS guide.",
+      "**Annual** birthday-window verification for most; **every 90 days** if you have **two+ sexually violent offense** convictions/deferreds (even if arising from the same criminal transaction); **every 30 days** if civilly committed outside a commitment center; **annually** if residing at a commitment center; see [Art. 62.058](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.62.htm#62.058) and DPS guide.",
     primaryMethod:
       "**In person** with local law enforcement; mail verification may be used only as directed. DPS maintains the statewide database and public site. See [DPS program page](https://www.dps.texas.gov/section/crime-records/texas-sex-offender-registration-program).",
     topGotchas: [
@@ -40,7 +40,7 @@ export default {
 
   verificationInPerson: [
     "**Annual window:** once each year **30 days before to 30 days after** your birthday (most registrants). See [Art. 62.058](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.62.htm#62.058).",
-    "**Quarterly:** if you have **two+ sexually violent offense** convictions/deferreds from different criminal transactions, report **every 90 days** (7-day grace each side). See [Art. 62.058(a)](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.62.htm#62.058).",
+    "**Quarterly:** if you have **two+ sexually violent offense** convictions/deferreds (even if arising from the same criminal transaction), report **every 90 days** (7-day grace each side). See [Art. 62.058(a)](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.62.htm#62.058).",
     "**Civilly committed:** verify **annually** if residing at a civil commitment center or **every 30 days** otherwise. See [Art. 62.202](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.62.htm#62.202)."
   ],
 
@@ -157,7 +157,7 @@ highlights: {
   residency: "Texas has no blanket statewide 1,000-foot residential exclusion zone for all registrants. Municipal ordinances and applicable supervision conditions may impose restrictions; see [Tex. Local Gov’t Code § 341.906](https://statutes.capitol.texas.gov/Docs/LG/htm/LG.341.htm#341.906) and [Tex. Code Crim. Proc. art. 42A.453](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.42A.htm#42A.453). Verify applicable local rules and supervision conditions.",
   presence: "Local ordinances and applicable probation or parole conditions may restrict presence near places where children commonly gather. See [Tex. Local Gov’t Code § 341.906](https://statutes.capitol.texas.gov/Docs/LG/htm/LG.341.htm#341.906), [Tex. Code Crim. Proc. art. 42A.453](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.42A.htm#42A.453), and [Gov’t Code § 508.187](https://statutes.capitol.texas.gov/Docs/GV/htm/GV.508.htm#508.187).",
   duration: "Registration is **either 10 years or for life**, depending on the offense; see [Tex. Code Crim. Proc. art. 62.101](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.62.htm#62.101).",
-  tiering: "Registration duration and verification frequency are separate. Most registrants, including many lifetime registrants, verify **annually**; qualifying repeat sexually violent offenses from different criminal transactions require **90-day** verification. Civilly committed individuals follow separate rules under [Art. 62.202](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.62.htm#62.202): annual verification at a civil commitment center and 30-day verification outside one. See [Arts. 62.058 and 62.101](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.62.htm)."
+  tiering: "Registration duration and verification frequency are separate. Most registrants, including many lifetime registrants, verify **annually**; qualifying repeat sexually violent offenses (even if arising from the same criminal transaction) require **90-day** verification. Civilly committed individuals follow separate rules under [Art. 62.202](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.62.htm#62.202): annual verification at a civil commitment center and 30-day verification outside one. See [Arts. 62.058 and 62.101](https://statutes.capitol.texas.gov/Docs/CR/htm/CR.62.htm)."
 },
 
   plainLanguage: {
