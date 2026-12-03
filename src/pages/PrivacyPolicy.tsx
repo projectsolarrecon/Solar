@@ -8,7 +8,7 @@ export default function PrivacyPolicy() {
   return (
     <div className="bg-white text-slate-800">
       <SEO title="Privacy & Analytics Settings | The SOLAR Project" description="Learn how SOLAR handles optional website analytics, communications and privacy preferences." />
-      <main className="max-w-3xl mx-auto px-5 py-12 space-y-8">
+      <article className="max-w-3xl mx-auto px-5 py-12 space-y-8">
         <header className="space-y-3">
           <h1 className="text-3xl md:text-4xl font-bold text-slate-900">Privacy &amp; Analytics Settings</h1>
           <p>Access to SOLAR's public information does not require an account or permission to use optional analytics.</p>
@@ -24,7 +24,7 @@ export default function PrivacyPolicy() {
         </section>
         <section className="space-y-3">
           <h2 className="text-xl font-semibold">Optional measurement</h2>
-          <p>If you allow analytics, SOLAR uses Google Analytics 4 to understand aggregate website traffic and the usefulness of published content. Google may process browser and device information, approximate location, identifiers stored in cookies, page activity and referral information. This is not anonymous browsing.</p>
+          <p>If you allow analytics, SOLAR uses Google Analytics 4 to understand aggregate website traffic and the usefulness of published content. Google may process browser and device information, approximate location, identifiers stored in cookies (configured to expire after 60 days without renewal), page activity and referral information. This is not anonymous browsing.</p>
           <p>Our measurement design limits page URLs to known public paths, removes query strings and fragments from page-view reporting, and uses restricted referrer information. We do not intentionally send form answers, personal case details, advocacy drafts or search terms to Google Analytics. We do not use this measurement for personalized advertising.</p>
           <p>Declining analytics does not restrict access to resources. Changing your preference prevents future collection by our optional tag, but does not delete information previously collected.</p>
           <p><a className="underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites that use its services</a></p>
@@ -38,7 +38,7 @@ export default function PrivacyPolicy() {
           <h2 className="text-xl font-semibold">Privacy questions</h2>
           <p>To ask about information you have submitted, or to request correction or deletion where possible, contact <a className="underline break-all" href="mailto:projectsolarrecon@gmail.com">projectsolarrecon@gmail.com</a>.</p>
         </section>
-      </main>
+      </article>
     </div>
   );
 }

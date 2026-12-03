@@ -11,8 +11,10 @@ export function AnalyticsHelmet(props: ComponentProps<typeof Helmet>) {
   const titleElement = Children.toArray(props.children).find(
     (child) => isValidElement<{ children?: ReactNode }>(child) && child.type === "title",
   );
-  const title = isValidElement<{ children?: ReactNode }>(titleElement)
-    && typeof titleElement.props.children === "string" ? titleElement.props.children : "";
+  const titleParts = isValidElement<{ children?: ReactNode }>(titleElement)
+    ? Children.toArray(titleElement.props.children) : [];
+  const title = titleParts.every((part) => typeof part === "string" || typeof part === "number")
+    ? titleParts.join("") : "";
   useEffect(() => {
     if (title) publishPageMetadata(pathname, title);
   }, [pathname, title]);

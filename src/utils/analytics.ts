@@ -18,6 +18,7 @@ let sent = false;
 let referrer = "";
 let previousPage = "";
 let transientPreference: AnalyticsPreference = "unset";
+let memoryOnlyPreference = false;
 
 function browser(): AnalyticsWindow {
   return window as AnalyticsWindow;
@@ -36,6 +37,7 @@ export function hasPrivacySignal(): boolean {
 export function getPreference(): AnalyticsPreference {
   if (typeof window === "undefined") return "unset";
   if (hasPrivacySignal()) return "denied";
+  if (memoryOnlyPreference) return transientPreference;
   try {
     return readPreference(localStorage.getItem(PREFERENCE_KEY));
   } catch {
@@ -73,6 +75,7 @@ function removeAnalyticsCookies() {
 function stopCollection() {
   if (typeof window === "undefined") return;
   browser()["ga-disable-G-T257LDLPRB"] = true;
+  sent = false;
   if (isProduction()) removeAnalyticsCookies();
 }
 
@@ -84,7 +87,8 @@ export function setPreference(value: "granted" | "denied") {
   try {
     localStorage.setItem(PREFERENCE_KEY, effective);
     persisted = true;
-  } catch { /* preference lasts for this document only */ }
+    memoryOnlyPreference = false;
+  } catch { memoryOnlyPreference = true; }
   if (effective === "denied") {
     stopCollection();
   } else {
@@ -115,11 +119,13 @@ function initialize(page: PageMetadata): boolean {
   w.gtag("js", new Date());
   w.gtag("set", pageContext(page.path, page.title));
   w.gtag("config", MEASUREMENT_ID, {
-    ...pageContext(page.path, page.title),
+    // Context is set globally before config and updated for each route.
     send_page_view: false,
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
     cookie_domain: "thesolarproject.org",
+    cookie_expires: 60 * 60 * 24 * 60,
+    cookie_update: false,
   });
   const script = document.createElement("script");
   script.id = "solar-ga4";

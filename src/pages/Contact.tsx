@@ -192,8 +192,7 @@ function Contact() {
               <div className="bg-gray-50 rounded-lg p-4">
                 <h3 className="font-semibold text-gray-900 mb-2">Is my information confidential?</h3>
                 <p className="text-gray-600 text-sm">
-                  We handle communications for the purpose of responding to your 
-                  personal information without your explicit consent.
+                  We handle communications to respond to your request. Please see our privacy policy for information about website forms and service providers.
                 </p>
               </div>
               

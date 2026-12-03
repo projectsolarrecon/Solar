@@ -42,3 +42,80 @@ test("static tag removed and only centralized configuration owns page views", as
   assert.match(analytics, /send_page_view: false/);
   assert.match(analytics, /"event", "page_view", params/);
 });
+
+test("router and consent integration using isolated browser doubles", async () => {
+  const vm = await import("node:vm");
+  const source = await readFile(new URL("../src/utils/analytics.ts", import.meta.url), "utf8");
+  const runtime = ts.transpileModule(source.replaceAll("import.meta.env.DEV", "false"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText;
+  function harness({ origin = p.ORIGIN, gpc = false, storageFails = false } = {}) {
+    const storage = new Map(), scripts = [], handlers = new Map();
+    const location = { origin, pathname: "/", reload() {} };
+    const window = {
+      location,
+      addEventListener(n, fn) { handlers.set(n, fn); },
+      removeEventListener(n) { handlers.delete(n); },
+      dispatchEvent(e) { handlers.get(e.type)?.(e); },
+    };
+    const localStorage = {
+      getItem(k) { return storage.get(k) ?? null; },
+      setItem(k,v) { if (storageFails) throw Error("storage disabled"); storage.set(k,v); }
+    };
+    const document = { referrer: "https://www.bing.com/search?q=private", cookie: "", createElement: () => ({}), head: { appendChild(el) { scripts.push(el); } } };
+    const exports = {};
+    vm.runInNewContext(runtime, { exports, window, document, localStorage, navigator: { globalPrivacyControl: gpc }, Event: class { constructor(type) { this.type = type; } }, require: (id) => id.includes("analyticsRoutes") ? { ANALYTICS_PATHS: [...allowed] } : p });
+    const views = () => (window.dataLayer ?? []).map(a => Array.from(a)).filter(a => a[0] === "event" && a[1] === "page_view");
+    return { api: exports, location, window, scripts, views };
+  }
+  const h = harness();
+  h.api.publishPageMetadata("/", "Home");
+  assert.equal(h.scripts.length, 0);
+  h.api.setPreference("granted");
+  assert.equal(h.scripts.length, 1);
+  assert.equal(h.views().length, 1);
+  assert.equal(h.views()[0][2].page_referrer, "https://www.bing.com");
+  h.api.observeRoute("/");
+  h.api.publishPageMetadata("/", "Home");
+  assert.equal(h.views().length, 1);
+  h.location.pathname = "/resources/employment-directory";
+  h.api.observeRoute(h.location.pathname);
+  assert.equal(h.views().length, 1);
+  h.api.publishPageMetadata(h.location.pathname, "Employment Directory");
+  assert.equal(h.views().length, 2);
+  assert.equal(h.views()[1][2].page_title, "Employment Directory");
+  h.api.publishPageMetadata(h.location.pathname, "Employment Directory");
+  assert.equal(h.views().length, 2);
+  h.location.pathname = "/advocacy/action-hub";
+  h.api.observeRoute(h.location.pathname);
+  h.api.publishPageMetadata(h.location.pathname, "Action Hub");
+  assert.equal(h.views().length, 3);
+  assert.equal(h.views()[2][2].page_location, p.ORIGIN + "/advocacy/action-hub");
+  h.location.pathname = "/unknown";
+  h.api.observeRoute(h.location.pathname);
+  h.api.publishPageMetadata(h.location.pathname, "Page not found");
+  assert.equal(h.views().length, 3);
+  h.location.pathname = "/";
+  h.api.observeRoute("/");
+  h.api.publishPageMetadata("/", "Home");
+  assert.equal(h.views().length, 4);
+  assert.equal(h.scripts.length, 1);
+  assert.equal(h.window.dataLayer.filter(a => a[0] === "config").length, 1);
+  h.api.setPreference("denied");
+  assert.equal(h.window["ga-disable-G-T257LDLPRB"], true);
+  h.location.pathname = "/resources/employment-directory";
+  h.api.observeRoute(h.location.pathname);
+  h.api.publishPageMetadata(h.location.pathname, "Employment Directory");
+  assert.equal(h.views().length, 4);
+  for (const opts of [{origin:"https://deploy-preview-88--the-solar-project.netlify.app"}, {gpc:true}]) {
+    const x = harness(opts);
+    x.api.publishPageMetadata("/", "Home");
+    x.api.setPreference("granted");
+    assert.equal(x.scripts.length, 0);
+    assert.equal(x.views().length, 0);
+  }
+  const memory = harness({storageFails:true});
+  memory.api.publishPageMetadata("/", "Home");
+  memory.api.setPreference("granted");
+  assert.equal(memory.views().length, 1);
+  memory.api.setPreference("denied");
+  assert.equal(memory.window["ga-disable-G-T257LDLPRB"], true);
+});
