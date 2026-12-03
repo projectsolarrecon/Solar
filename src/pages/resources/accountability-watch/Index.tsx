@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { accountabilityWatch } from "../../../data/accountabilityWatch";
-import { Helmet } from "react-helmet";
+import { AnalyticsHelmet as Helmet } from "../../../components/AnalyticsHelmet";
 import {
   ShieldAlert,
   Gavel,
