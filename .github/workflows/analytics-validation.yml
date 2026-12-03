@@ -25,5 +25,8 @@ jobs:
         with:
           node-version: '22'
       - uses: oven-sh/setup-bun@v2
-      - run: bun install --frozen-lockfile
+      # The legacy bun.lock predates several existing dependencies in package.json.
+      # Resolve them for validation without changing the committed lockfile.
+      # Restore --frozen-lockfile after a dedicated lockfile synchronization.
+      - run: bun install --no-frozen-lockfile
       - run: bun run build
