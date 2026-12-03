@@ -1,0 +1,169 @@
+import { ANALYTICS_PATHS } from "../data/analyticsRoutes";
+import { ORIGIN, MEASUREMENT_ID, PREFERENCE_KEY, readPreference, privacySignal, productionOrigin, safePath, safeReferrer } from "./analyticsPolicy";
+import type { AnalyticsPreference } from "./analyticsPolicy";
+
+type Gtag = (...args: unknown[]) => void;
+type AnalyticsWindow = Window & {
+  gtag?: Gtag;
+  dataLayer?: unknown[];
+  ["ga-disable-G-T257LDLPRB"]?: boolean;
+};
+type PageMetadata = { path: string; title: string };
+const allowed = new Set<string>(ANALYTICS_PATHS);
+const CHANGE = "solar:analytics-preference";
+let initialized = false;
+let route: string | null = null;
+let metadata: PageMetadata | null = null;
+let sent = false;
+let referrer = "";
+let previousPage = "";
+let transientPreference: AnalyticsPreference = "unset";
+
+function browser(): AnalyticsWindow {
+  return window as AnalyticsWindow;
+}
+
+export function isProduction(): boolean {
+  return typeof window !== "undefined" && productionOrigin(window.location.origin, import.meta.env.DEV);
+}
+
+export function hasPrivacySignal(): boolean {
+  if (typeof navigator === "undefined") return false;
+  const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
+  return privacySignal(nav.globalPrivacyControl, nav.doNotTrack);
+}
+
+export function getPreference(): AnalyticsPreference {
+  if (typeof window === "undefined") return "unset";
+  if (hasPrivacySignal()) return "denied";
+  try {
+    return readPreference(localStorage.getItem(PREFERENCE_KEY));
+  } catch {
+    return transientPreference;
+  }
+}
+
+export function subscribePreference(callback: () => void): () => void {
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === PREFERENCE_KEY || event.key === null) {
+      if (getPreference() !== "granted") stopCollection();
+      else sendPageIfReady();
+      callback();
+    }
+  };
+  window.addEventListener(CHANGE, callback);
+  window.addEventListener("storage", onStorage);
+  return () => {
+    window.removeEventListener(CHANGE, callback);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+function removeAnalyticsCookies() {
+  // Best effort: clear first-party GA cookies accessible to this origin.
+  for (const item of document.cookie.split(";")) {
+    const name = item.split("=")[0].trim();
+    if (name !== "_ga" && !name.startsWith("_ga_") && name !== "_gid" && !name.startsWith("_gat")) continue;
+    for (const domain of ["", "; Domain=thesolarproject.org", "; Domain=.thesolarproject.org"]) {
+      document.cookie = name + "=; Max-Age=0; Path=/; SameSite=Lax; Secure" + domain;
+    }
+  }
+}
+
+function stopCollection() {
+  if (typeof window === "undefined") return;
+  browser()["ga-disable-G-T257LDLPRB"] = true;
+  if (isProduction()) removeAnalyticsCookies();
+}
+
+export function setPreference(value: "granted" | "denied") {
+  const wasInitialized = initialized;
+  const effective = hasPrivacySignal() ? "denied" : value;
+  transientPreference = effective;
+  let persisted = false;
+  try {
+    localStorage.setItem(PREFERENCE_KEY, effective);
+    persisted = true;
+  } catch { /* preference lasts for this document only */ }
+  if (effective === "denied") {
+    stopCollection();
+  } else {
+    sendPageIfReady();
+  }
+  window.dispatchEvent(new Event(CHANGE));
+  // Remove the loaded third-party runtime on withdrawal when denial can survive reload.
+  if (effective === "denied" && wasInitialized && persisted) window.location.reload();
+}
+
+function pageContext(path: string, title: string) {
+  return { page_location: ORIGIN + path, page_title: title, page_referrer: referrer };
+}
+
+function initialize(page: PageMetadata): boolean {
+  if (!isProduction() || getPreference() !== "granted") return false;
+  const w = browser();
+  w["ga-disable-G-T257LDLPRB"] = false;
+  if (initialized) return true;
+  w.dataLayer = w.dataLayer || [];
+  w.gtag = function () { w.dataLayer!.push(arguments); };
+  w.gtag("consent", "default", {
+    analytics_storage: "granted",
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+  });
+  w.gtag("js", new Date());
+  w.gtag("set", pageContext(page.path, page.title));
+  w.gtag("config", MEASUREMENT_ID, {
+    ...pageContext(page.path, page.title),
+    send_page_view: false,
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+    cookie_domain: "thesolarproject.org",
+  });
+  const script = document.createElement("script");
+  script.id = "solar-ga4";
+  script.async = true;
+  script.referrerPolicy = "no-referrer";
+  script.src = "https://www.googletagmanager.com/gtag/js?id=" + MEASUREMENT_ID;
+  document.head.appendChild(script);
+  initialized = true;
+  return true;
+}
+
+// Called from the router's layout effect. Query/hash changes are not page visits.
+export function observeRoute(pathname: string) {
+  const next = safePath(pathname, allowed);
+  if (next === route) return;
+  referrer = previousPage || safeReferrer(document.referrer, allowed);
+  route = next;
+  metadata = null;
+  sent = false;
+  // Update automatic event context immediately; do not inherit the preceding URL.
+  if (initialized && getPreference() === "granted") {
+    browser().gtag?.("set", pageContext(next || "/untracked", "The SOLAR Project"));
+  }
+}
+
+// Called only by the rendered page's metadata owner, including delayed lazy pages.
+export function publishPageMetadata(pathname: string, title: string, noIndex = false) {
+  if (typeof window === "undefined") return;
+  const path = safePath(pathname, allowed);
+  if (!path || noIndex || safePath(window.location.pathname, allowed) !== path) return;
+  // Handles metadata effects regardless of component effect order.
+  observeRoute(pathname);
+  if (route !== path) return;
+  metadata = { path, title };
+  sendPageIfReady();
+}
+
+function sendPageIfReady() {
+  if (!metadata || metadata.path !== route || sent || !isProduction() || getPreference() !== "granted") return;
+  if (safePath(window.location.pathname, allowed) !== metadata.path) return;
+  if (!initialize(metadata)) return;
+  const params = pageContext(metadata.path, metadata.title);
+  browser().gtag?.("set", params);
+  browser().gtag?.("event", "page_view", params);
+  previousPage = ORIGIN + metadata.path;
+  sent = true;
+}
