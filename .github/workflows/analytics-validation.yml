@@ -9,6 +9,7 @@ on:
       - 'bun.lock'
       - 'src/**'
       - 'scripts/**'
+      - 'netlify/edge-functions/**'
       - '.github/workflows/analytics-validation.yml'
   workflow_dispatch:
 

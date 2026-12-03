@@ -7,6 +7,33 @@ const policy = await readFile(new URL("../src/utils/analyticsPolicy.ts", import.
 const { outputText } = ts.transpileModule(policy, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 } });
 const p = await import("data:text/javascript;base64," + Buffer.from(outputText).toString("base64"));
 const allowed = new Set(["/", "/resources/employment-directory", "/advocacy/action-hub"]);
+const edge = await import("../netlify/edge-functions/analytics-policy.js");
+
+test("regional policy defaults to US only, fails closed, and is never cached", async () => {
+  for (const [country, expected] of [["US", "default-on"], ["DE", "opt-in"], ["GB", "opt-in"], ["CH", "opt-in"], ["CA", "opt-in"], [undefined, "opt-in"], ["", "opt-in"], ["us", "opt-in"]]) {
+    const response = edge.default(new Request("https://thesolarproject.org/_solar/analytics-policy"), { geo: { country: { code: country } } });
+    assert.deepEqual(await response.json(), { mode: expected });
+    assert.match(response.headers.get("cache-control"), /no-store/);
+    assert.equal(response.headers.get("netlify-cdn-cache-control"), "no-store");
+    assert.equal(response.headers.get("set-cookie"), null);
+  }
+  const missing = edge.default(new Request("https://thesolarproject.org/_solar/analytics-policy"), {});
+  assert.deepEqual(await missing.json(), { mode: "opt-in" });
+  const invalid = edge.default(new Request("https://thesolarproject.org/_solar/analytics-policy", { method: "POST" }), {});
+  assert.equal(invalid.status, 405);
+  assert.equal(edge.config.path, "/_solar/analytics-policy");
+});
+test("explicit preference overrides regional defaults; pending never permits measurement", () => {
+  for (const mode of ["pending", "opt-in", "default-on"]) {
+    assert.equal(p.effectiveState("denied", mode), "denied");
+    assert.equal(p.effectiveState("granted", mode), "granted");
+  }
+  assert.equal(p.effectiveState("unset", "default-on"), "default-enabled");
+  assert.equal(p.effectiveState("unset", "pending"), "pending");
+  assert.equal(p.effectiveState("unset", "opt-in"), "unset");
+  for (const state of ["denied", "pending", "unset"]) assert.equal(p.permitsMeasurement(state), false);
+  assert.equal(p.permitsMeasurement("default-enabled"), true);
+});
 test("only exact production origin and non-development builds qualify", () => {
   assert.equal(p.productionOrigin(p.ORIGIN, false), true);
   assert.equal(p.productionOrigin(p.ORIGIN, true), false);
@@ -47,8 +74,9 @@ test("router and consent integration using isolated browser doubles", async () =
   const vm = await import("node:vm");
   const source = await readFile(new URL("../src/utils/analytics.ts", import.meta.url), "utf8");
   const runtime = ts.transpileModule(source.replaceAll("import.meta.env.DEV", "false"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText;
-  function harness({ origin = p.ORIGIN, gpc = false, storageFails = false } = {}) {
-    const storage = new Map(), scripts = [], handlers = new Map();
+  function harness({ origin = p.ORIGIN, gpc = false, storageFails = false, region = "opt-in", fetchFails = false, savedPreference = null } = {}) {
+    const storage = new Map(), scripts = [], handlers = new Map(), requests = [];
+    if (savedPreference !== null) storage.set(p.PREFERENCE_KEY, savedPreference);
     const location = { origin, pathname: "/", reload() {} };
     const window = {
       location,
@@ -62,9 +90,48 @@ test("router and consent integration using isolated browser doubles", async () =
     };
     const document = { referrer: "https://www.bing.com/search?q=private", cookie: "", createElement: () => ({}), head: { appendChild(el) { scripts.push(el); } } };
     const exports = {};
-    vm.runInNewContext(runtime, { exports, window, document, localStorage, navigator: { globalPrivacyControl: gpc }, Event: class { constructor(type) { this.type = type; } }, require: (id) => id.includes("analyticsRoutes") ? { ANALYTICS_PATHS: [...allowed] } : p });
+    const fetch = async (url, options) => {
+      requests.push({ url, options });
+      if (fetchFails) throw Error("offline");
+      return new Response(JSON.stringify({ mode: region }), { headers: { "Content-Type": "application/json" } });
+    };
+    vm.runInNewContext(runtime, { exports, window, document, localStorage, fetch, AbortController, setTimeout, clearTimeout, navigator: { globalPrivacyControl: gpc }, Event: class { constructor(type) { this.type = type; } }, require: (id) => id.includes("analyticsRoutes") ? { ANALYTICS_PATHS: [...allowed] } : p });
     const views = () => (window.dataLayer ?? []).map(a => Array.from(a)).filter(a => a[0] === "event" && a[1] === "page_view");
-    return { api: exports, location, window, scripts, views };
+    return { api: exports, location, window, scripts, views, storage, requests };
+  }
+  const us = harness({ region: "default-on" });
+  us.api.publishPageMetadata("/", "Home");
+  assert.equal(us.api.getAnalyticsState(), "pending");
+  assert.equal(us.scripts.length, 0);
+  await Promise.all([us.api.resolveAnalyticsRegion(), us.api.resolveAnalyticsRegion()]);
+  assert.equal(us.api.getAnalyticsState(), "default-enabled");
+  assert.equal(us.views().length, 1);
+  assert.equal(us.scripts.length, 1);
+  assert.equal(us.requests.length, 1);
+  assert.equal(us.requests[0].url, "/_solar/analytics-policy");
+  assert.equal(us.requests[0].options.credentials, "omit");
+  assert.equal(us.requests[0].options.referrerPolicy, "no-referrer");
+  assert.equal(us.storage.has(p.PREFERENCE_KEY), false);
+  us.api.setPreference("denied");
+  assert.equal(us.api.getAnalyticsState(), "denied");
+  assert.equal(us.window["ga-disable-G-T257LDLPRB"], true);
+  const optedOut = harness({ region: "default-on", savedPreference: "denied" });
+  optedOut.api.publishPageMetadata("/", "Home");
+  await optedOut.api.resolveAnalyticsRegion();
+  assert.equal(optedOut.views().length, 0);
+  const abroad = harness();
+  abroad.api.publishPageMetadata("/", "Home");
+  await abroad.api.resolveAnalyticsRegion();
+  assert.equal(abroad.api.getAnalyticsState(), "unset");
+  assert.equal(abroad.scripts.length, 0);
+  abroad.api.setPreference("granted");
+  assert.equal(abroad.views().length, 1);
+  for (const opts of [{ fetchFails: true }, { region: "unexpected" }, { gpc: true, region: "default-on" }, { origin: "https://deploy-preview-95--the-solar-project.netlify.app", region: "default-on" }]) {
+    const x = harness(opts);
+    x.api.publishPageMetadata("/", "Home");
+    await x.api.resolveAnalyticsRegion();
+    assert.equal(x.scripts.length, 0);
+    assert.equal(x.views().length, 0);
   }
   const h = harness();
   h.api.publishPageMetadata("/", "Home");

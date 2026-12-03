@@ -1,6 +1,6 @@
 import { ANALYTICS_PATHS } from "../data/analyticsRoutes";
-import { ORIGIN, MEASUREMENT_ID, PREFERENCE_KEY, readPreference, privacySignal, productionOrigin, safePath, safeReferrer } from "./analyticsPolicy";
-import type { AnalyticsPreference } from "./analyticsPolicy";
+import { ORIGIN, MEASUREMENT_ID, PREFERENCE_KEY, readPreference, privacySignal, productionOrigin, safePath, safeReferrer, effectiveState, permitsMeasurement } from "./analyticsPolicy";
+import type { AnalyticsPreference, AnalyticsMode, AnalyticsState } from "./analyticsPolicy";
 
 type Gtag = (...args: unknown[]) => void;
 type AnalyticsWindow = Window & {
@@ -19,6 +19,8 @@ let referrer = "";
 let previousPage = "";
 let transientPreference: AnalyticsPreference = "unset";
 let memoryOnlyPreference = false;
+let regionMode: AnalyticsMode = "pending";
+let regionLookup: Promise<void> | null = null;
 
 function browser(): AnalyticsWindow {
   return window as AnalyticsWindow;
@@ -45,10 +47,52 @@ export function getPreference(): AnalyticsPreference {
   }
 }
 
+export function getAnalyticsState(): AnalyticsState {
+  return effectiveState(getPreference(), regionMode);
+}
+
+function canCollect(): boolean {
+  return permitsMeasurement(getAnalyticsState());
+}
+
+// Resolve once per document. Do not infer a location from language, timezone,
+// or an earlier visit. No cross-origin requests or persistent region storage.
+export function resolveAnalyticsRegion(): Promise<void> {
+  if (!isProduction()) return Promise.resolve();
+  if (hasPrivacySignal()) { stopCollection(); return Promise.resolve(); }
+  if (regionLookup) return regionLookup;
+  regionLookup = (async () => {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 2500);
+    try {
+      const response = await fetch("/_solar/analytics-policy", {
+        method: "GET",
+        credentials: "omit",
+        cache: "no-store",
+        referrerPolicy: "no-referrer",
+        signal: controller.signal,
+      });
+      if (!response.ok || !response.headers.get("content-type")?.includes("application/json")) {
+        throw new Error("Region policy unavailable");
+      }
+      const body: unknown = await response.json();
+      regionMode = typeof body === "object" && body !== null
+        && "mode" in body && body.mode === "default-on" ? "default-on" : "opt-in";
+    } catch {
+      regionMode = "opt-in";
+    } finally {
+      clearTimeout(timeout);
+      if (canCollect()) sendPageIfReady();
+      window.dispatchEvent(new Event(CHANGE));
+    }
+  })();
+  return regionLookup;
+}
+
 export function subscribePreference(callback: () => void): () => void {
   const onStorage = (event: StorageEvent) => {
     if (event.key === PREFERENCE_KEY || event.key === null) {
-      if (getPreference() !== "granted") stopCollection();
+      if (!canCollect()) stopCollection();
       else sendPageIfReady();
       callback();
     }
@@ -106,7 +150,7 @@ function pageContext(path: string, title: string) {
 }
 
 function initialize(page: PageMetadata): boolean {
-  if (!isProduction() || getPreference() !== "granted") return false;
+  if (!isProduction() || !canCollect()) return false;
   const w = browser();
   w["ga-disable-G-T257LDLPRB"] = false;
   if (initialized) return true;
@@ -148,7 +192,7 @@ export function observeRoute(pathname: string) {
   metadata = null;
   sent = false;
   // Update automatic event context immediately; do not inherit the preceding URL.
-  if (initialized && getPreference() === "granted") {
+  if (initialized && canCollect()) {
     browser().gtag?.("set", pageContext(next || "/untracked", "The SOLAR Project"));
   }
 }
@@ -166,7 +210,7 @@ export function publishPageMetadata(pathname: string, title: string, noIndex = f
 }
 
 function sendPageIfReady() {
-  if (!metadata || metadata.path !== route || sent || !isProduction() || getPreference() !== "granted") return;
+  if (!metadata || metadata.path !== route || sent || !isProduction() || !canCollect()) return;
   if (safePath(window.location.pathname, allowed) !== metadata.path) return;
   if (!initialize(metadata)) return;
   const params = pageContext(metadata.path, metadata.title);

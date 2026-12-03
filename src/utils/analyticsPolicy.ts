@@ -3,6 +3,18 @@ export const ORIGIN = "https://thesolarproject.org";
 export const MEASUREMENT_ID = "G-T257LDLPRB";
 export const PREFERENCE_KEY = "solar.analytics.preference.v2";
 export type AnalyticsPreference = "granted" | "denied" | "unset";
+export type AnalyticsMode = "pending" | "default-on" | "opt-in";
+export type AnalyticsState = AnalyticsPreference | "pending" | "default-enabled";
+
+export function effectiveState(preference: AnalyticsPreference, mode: AnalyticsMode): AnalyticsState {
+  if (preference !== "unset") return preference;
+  if (mode === "default-on") return "default-enabled";
+  return mode === "pending" ? "pending" : "unset";
+}
+
+export function permitsMeasurement(state: AnalyticsState): boolean {
+  return state === "granted" || state === "default-enabled";
+}
 
 export function readPreference(value: string | null): AnalyticsPreference {
   return value === "granted" || value === "denied" ? value : "unset";
