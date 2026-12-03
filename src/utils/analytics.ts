@@ -76,7 +76,9 @@ function stopCollection() {
   if (typeof window === "undefined") return;
   browser()["ga-disable-G-T257LDLPRB"] = true;
   sent = false;
-  if (isProduction()) removeAnalyticsCookies();
+  if (isProduction()) {
+    try { removeAnalyticsCookies(); } catch { /* browser may prohibit cookie access */ }
+  }
 }
 
 export function setPreference(value: "granted" | "denied") {
