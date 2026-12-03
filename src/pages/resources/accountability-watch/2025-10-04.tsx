@@ -1,5 +1,5 @@
 import React from "react";
-import { Helmet } from "react-helmet";
+import { AnalyticsHelmet as Helmet } from "../../../components/AnalyticsHelmet";
 import { Scale, Shield, FileText, Quote, AlertTriangle } from "lucide-react";
 import ShareBar from "../../../components/solar/ShareBar";
 

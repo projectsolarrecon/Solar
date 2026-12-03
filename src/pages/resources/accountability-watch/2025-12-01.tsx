@@ -1,6 +1,6 @@
 // src/pages/resources/accountability-watch/2025-12-01.tsx
 import React from "react";
-import { Helmet } from "react-helmet";
+import { AnalyticsHelmet as Helmet } from "../../../components/AnalyticsHelmet";
 import { FileText, Info, Quote, Scale, Shield } from "lucide-react";
 import ShareBar from "../../../components/solar/ShareBar";
 
