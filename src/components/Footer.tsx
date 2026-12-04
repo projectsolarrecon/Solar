@@ -45,7 +45,7 @@ function Footer() {
             <h4 className="text-lg font-semibold mb-4">Support</h4>
             <ul className="space-y-2">
               <li><Link to="/contact" onClick={scrollToTop} className="text-gray-300 hover:text-white transition-colors">Contact Us</Link></li>
-              <li><a href="#" className="text-gray-300 hover:text-white transition-colors">Privacy Policy</a></li>
+              <li><Link to="/privacy" onClick={scrollToTop} className="text-gray-300 hover:text-white transition-colors">Privacy &amp; Analytics Settings</Link></li>
               <li><a href="#" className="text-gray-300 hover:text-white transition-colors">Terms of Service</a></li>
               <li><a href="#" className="text-gray-300 hover:text-white transition-colors">FAQ</a></li>
             </ul>

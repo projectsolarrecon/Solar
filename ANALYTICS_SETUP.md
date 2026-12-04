@@ -1,103 +1,34 @@
-# Google Analytics Setup Guide for SOLAR Project
+# SOLAR Analytics v2.0 — Pass 2: measurement integrity
 
-## 🎯 Your Site is Ready for Analytics!
+## Architecture and privacy
 
-I've integrated Google Analytics 4 (GA4) tracking into your SOLAR Project website. Here's how to complete the setup:
+Production only: https://thesolarproject.org. No static tag or preview/dev collection. Regional policy: default-on for an identified US network country; explicit opt-in everywhere else or when lookup fails. A nonblocking notice appears only when opt-in is needed and no preference exists. Explicit allow/decline and GPC/DNT override the default. No default-on preference is persisted. This US-only allowlist is an operational assumption requiring owner review of applicable US state and other privacy requirements; it is not a legal determination or an exemption claim for every visitor. GPC/DNT override permission. Footer links to the privacy page and preference controls. Withdrawal disables GA, attempts to clear first-party GA cookies and reloads when the choice persists. No ad personalization or Google Signals by design. GA cookies are configured for a 60-day non-renewing lifetime (existing cookies may have been created under earlier settings). This is not anonymous analytics.
 
-## 📋 Step-by-Step Setup:
+The existing GA4 property is retained. One tag configuration with send_page_view false, followed by explicit page_view events after route metadata is published. SEO owns standard route metadata; legacy Accountability Watch pages use AnalyticsHelmet. The generated allowlist follows public sitemap routes; no unknown paths, query strings, fragments or user-entered values are intentionally included. Referrers are limited to known internal paths or external origins. Repeated React effects and anchor/query-only navigation do not send additional page views. A distinct path, including a back/forward visit, can send one page view after metadata is ready. Unknown/noindex pages do not send page views. Campaign query parameters are intentionally excluded; attribution may change. No mission events until Pass 3.
 
-### 1. Create Your Google Analytics Account
-- Go to [analytics.google.com](https://analytics.google.com)
-- Sign in with your Google account (or create one)
-- Click "Start measuring"
-- Enter account name: "SOLAR Project" (or your preferred name)
+## Regional policy endpoint
 
-### 2. Set Up Your Property
-- **Property name**: "SOLAR Project Website"
-- **Reporting time zone**: Choose your location
-- **Currency**: USD (or your preference)
-- Click "Next"
+Netlify Edge Function at /_solar/analytics-policy returns only {mode: default-on|opt-in}, based on context.geo.country.code. It does not use client-supplied region headers, browser locale, precise geolocation, an external IP lookup, cookies or persistent location storage. Responses are private/no-store, including at the CDN. The frontend checks once per document; timeout, error, invalid response or unknown country falls back to opt-in. The endpoint is safe to inspect in preview, but the GA tag is always disabled there. IP-based country estimates can be inaccurate (VPNs, proxies, travel). Monitor Edge Function usage under the existing Netlify plan. Do not expand the allowlist without a jurisdiction-specific review. The policy is not a substitute for reviewing applicable law, Google terms, sensitive data restrictions and data-sharing controls.
 
-### 3. Business Information
-- **Industry category**: "Law & Government" or "Non-profit"
-- **Business size**: Select appropriate size
-- **How you plan to use Analytics**: Check relevant boxes
-- Click "Create"
+## Required Google Analytics admin changes BEFORE production merge
 
-### 4. Choose Your Platform
-- Select "Web"
-- Enter your website URL (you'll get this when you publish)
-- **Stream name**: "SOLAR Project Main Site"
-- Click "Create stream"
+GA4 property SOLAR (500569033), stream G-T257LDLPRB:
+1. Admin > Data streams > SOLAR web stream: switch Enhanced measurement OFF entirely (including page changes based on browser history, scroll, outbound click, site search, video, download, form interactions). Manual page views are the sole intended source; selected safe events will be reintroduced in Pass 3.
+2. Check Google tag settings for any additional automatic event/page-view configuration, connected tags or GTM. Remove/disable overlapping measurement; do not delete the existing property or historical data.
+3. Enable data redaction for email and any sensitive query parameters supported by GA4 as defense in depth (including ask, context, sourceTitle, sourcePath). This is not a substitute for network inspection.
+4. In property settings disable Google Signals and advertising personalization, review linked advertising products, and choose the shortest suitable event/user data retention setting (owner confirmed two months for both, reset on new activity retained). Check access permissions.
+5. Review the public privacy notice against actual Netlify, email, analytics and other processors, retention, applicable law and actual practices. It is an initial operational notice, not legal certification.
 
-### 5. Get Your Measurement ID
-- You'll see a **Measurement ID** like: `G-XXXXXXXXXX`
-- **Copy this ID** - you'll need it for the next step
+Windsor is read-only and cannot change these controls. Do not merge until these prerequisites are confirmed. The user can check Google Analytics Admin; the site cannot enforce every remote setting. A production network audit is necessary because the third-party tag may attach automatic parameters beyond explicit calls.
 
-## 🔧 Final Configuration:
+## Verification gates
 
-### Replace the Placeholder ID:
-Once you have your Measurement ID, I'll need to update two files in your project:
+- npm run test:analytics and npm run build; verify the Netlify deploy preview builds. On preview and localhost verify no requests to googletagmanager.com or GA collection endpoints even after attempting consent.
+- Regional endpoint: confirm the deployed preview returns JSON with no-store headers, not the SPA fallback; verify US/default-on and non-US/unknown/opt-in with Netlify local mock geography or geographically distinct requests. Unit tests simulate these cases; an actual network/region test is still required. Do not infer successful geolocation merely from a successful build.
+- Preview: verify footer and contact links, privacy page, mobile accessibility, no interruptions to routing, printing, sharing, forms or Action Hub state.
+- After owner approval and admin configuration, coordinate a production smoke test using browser network tools and GA4 DebugView. In a fresh US browser with no saved preference, no consent notice and one page_view after region resolution with correct title, known path and clean referrer. In a non-US or unknown-region browser with no saved preference, a nonblocking notice and no Google Analytics requests or new cookies until opt-in. Decline and refresh in either region; no collection. Grant; one page_view with correct metadata. Test direct article load, internal navigation, back/forward, query/hash changes (no extra page views), lazy legislative/AW pages, unknown URL (no page_view), StrictMode effects. Test revocation, reload, and a GPC/DNT session. Inspect ALL GA requests for raw URLs, query strings, referrer paths, form fields, personal text and ad identifiers; if unsafe data appears, immediately disable collection/rollback and investigate.
+- Verify no duplicate view from enhanced measurement, correct route metadata, and production hostname only. Inspect automated session/engagement events too. Never submit real personal information during testing.
+- Preserve prior reports as legacy measurement. Record actual production cutover date and consent change; regional consent rules and corrected measurement change coverage, so total counts and channel mix cannot be compared directly to legacy counts. Use public page paths and record coverage/limitations. No historical deletion or rewriting.
+- Pass 3 will add strictly allowlisted interaction events after privacy review and verified manual page-view behavior.
 
-1. **In `index.html`**: Replace `GA_MEASUREMENT_ID` with your actual ID
-2. **In `GoogleAnalytics.tsx`**: Replace `GA_MEASUREMENT_ID` with your actual ID
-
-**Just share your Measurement ID with me and I'll make these updates!**
-
-## 📊 What You'll Track:
-
-### Automatic Tracking:
-- ✅ **Page views** - Every page visit
-- ✅ **User sessions** - How long people stay
-- ✅ **Traffic sources** - Where visitors come from
-- ✅ **Geographic data** - Visitor locations
-- ✅ **Device info** - Mobile vs desktop
-- ✅ **Blog post performance** - Which articles are most popular
-
-### Enhanced Features:
-- ✅ **Scroll tracking** - How far people read
-- ✅ **Outbound clicks** - Links to external sites
-- ✅ **File downloads** - If you add PDFs/documents
-- ✅ **Site search** - If you add search functionality
-
-## 📱 Accessing Your Data:
-
-### Google Analytics Dashboard:
-- **Real-time data**: See current visitors
-- **Audience reports**: Demographics and interests
-- **Acquisition reports**: Traffic sources
-- **Behavior reports**: Popular pages and user flow
-- **Conversions**: Track contact form submissions
-
-### Mobile App:
-- Download "Google Analytics" app
-- Monitor your site stats on the go
-
-## 🎯 Key Metrics to Watch:
-
-### For SOLAR Project:
-- **Blog post engagement** - Which articles resonate most
-- **Geographic reach** - Where your advocacy is reaching
-- **Traffic growth** - Monthly visitor trends
-- **Referral sources** - Which sites send you traffic
-- **Mobile usage** - How many visitors use phones
-
-## 🚀 Next Steps:
-
-1. **Create your GA4 account** using the steps above
-2. **Get your Measurement ID** (starts with G-)
-3. **Share the ID with me** so I can complete the integration
-4. **Publish your site** to start collecting data
-5. **Check your analytics** after 24-48 hours for first data
-
-## 💡 Pro Tips:
-
-- **Data takes 24-48 hours** to start appearing
-- **Set up goals** for contact form submissions
-- **Create custom reports** for blog performance
-- **Use annotations** to mark important events
-- **Check mobile performance** regularly
-
----
-
-**Ready to set up your Google Analytics account? Follow the steps above and share your Measurement ID when you have it!**
+Rollback: revert this PR only after considering that doing so restores the legacy unconditional tag; prefer an emergency tag-off patch if privacy is implicated.

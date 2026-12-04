@@ -149,9 +149,9 @@ function Contact() {
                     className="mt-1 h-4 w-4 text-slate-600 focus:ring-slate-500 border-gray-300 rounded"
                   />
                   <label htmlFor="privacy" className="ml-2 text-sm text-gray-600">
-                    I acknowledge that I have read and agree to the{" "}
-                    <a href="#" className="text-slate-600 hover:text-slate-800">Privacy Policy</a>{" "}
-                    and understand that my information will be handled confidentially. *
+                    I have read the{" "}
+                    <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-slate-600 underline hover:text-slate-800">Privacy Policy</a>{" "}
+                    and understand how my submission is handled. *
                   </label>
                 </div>
 
@@ -192,8 +192,7 @@ function Contact() {
               <div className="bg-gray-50 rounded-lg p-4">
                 <h3 className="font-semibold text-gray-900 mb-2">Is my information confidential?</h3>
                 <p className="text-gray-600 text-sm">
-                  Yes, we treat all communications confidentially and will never share your 
-                  personal information without your explicit consent.
+                  We handle communications to respond to your request. Please see our privacy policy for information about website forms and service providers.
                 </p>
               </div>
               

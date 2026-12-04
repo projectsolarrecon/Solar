@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { publishPageMetadata } from '../utils/analytics';
 
 interface SEOProps {
   title?: string;
@@ -66,7 +67,9 @@ const SEO: React.FC<SEOProps> = ({
     upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:title', title);
     upsertMeta('name', 'twitter:description', description);
-  }, [title, description, keywords, resolvedCanonical, resolvedNoIndex]);
+
+    publishPageMetadata(location.pathname, title, resolvedNoIndex);
+  }, [title, description, keywords, resolvedCanonical, resolvedNoIndex, location.pathname]);
 
   return null;
 };

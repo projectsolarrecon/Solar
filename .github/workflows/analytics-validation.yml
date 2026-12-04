@@ -1,0 +1,33 @@
+name: Analytics validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'package.json'
+      - 'bun.lock'
+      - 'src/**'
+      - 'scripts/**'
+      - 'netlify/edge-functions/**'
+      - '.github/workflows/analytics-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: oven-sh/setup-bun@v2
+      # The legacy bun.lock predates several existing dependencies in package.json.
+      # Resolve them for validation without changing the committed lockfile.
+      # Restore --frozen-lockfile after a dedicated lockfile synchronization.
+      - run: bun install --no-frozen-lockfile
+      - run: bun run build

@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/generate-sitemap.mjs && vite",
-    "build": "node scripts/generate-sitemap.mjs && node scripts/check-indexing-config.mjs && tsc --noEmit && vite build",
+    "build": "node scripts/generate-sitemap.mjs && node scripts/check-indexing-config.mjs && npm run test:analytics && tsc --noEmit && vite build",
     "browserslist:update": "npx update-browserslist-db@latest",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:analytics": "node --test scripts/test-analytics.mjs"
   },
   "dependencies": {
   "framer-motion": "^12.4.7",

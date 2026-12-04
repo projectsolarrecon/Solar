@@ -4,6 +4,7 @@ import { BrowserRouter as Router, Routes, Route, useParams } from 'react-router-
 import Layout from "./components/Layout";
 import ScrollToTop from './components/ScrollToTop';
 import GoogleAnalytics from './components/GoogleAnalytics';
+import PrivacyPolicy from './pages/PrivacyPolicy';
 import Home from "./pages/Home";
 import Blog from "./pages/Blog";
 import PolicingTheRegistryDisbelievingTheVictim from "./pages/blog/PolicingTheRegistryDisbelievingTheVictim";
@@ -168,6 +169,7 @@ function App() {
               <Route path="/blog/support-subject-to-moderator-approval" element={<SupportSubjectToModeratorApproval />} />
               <Route path="/blog/pornhub-section-230-csam-accountability" element={<PornhubSection230CsamAccountability />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/privacy" element={<PrivacyPolicy />} />
               <Route path="/blog/political-theater" element={<PoliticalTheater />} />
 
               {/* Resource Routes */}
