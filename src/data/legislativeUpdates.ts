@@ -13,6 +13,13 @@ export type LegislativeUpdateMeta = {
 
 export const legislativeUpdates: LegislativeUpdateMeta[] = [
 {
+  date: "December 5, 2026",
+  title: "Legislative Tracker — November 2026 Update",
+  slug: "2026-12-05",
+  summary: "November brought contrasting constitutional rulings in Tennessee and Michigan, federal SORNA relief in Utah, Florida litigation setbacks, new Oklahoma restrictions, Iowa rulemaking, and 2027 proposals in Texas and Montana.",
+  tags: ["federal", "state", "courts", "relief", "housing", "implementation"],
+},
+{
   date: "November 1, 2026",
   title: "Legislative Tracker — October 2026 Update",
   slug: "2026-11-01",
