@@ -326,7 +326,7 @@ function Blog() {
           <p className="text-xl text-blue-200 mb-8 max-w-2xl mx-auto">
             Subscribe to our newsletter for the latest legal updates, resources, and advocacy news.
           </p>
-          <div className="max-w-md mx-auto flex gap-4">
+          <div className="max-w-md mx-auto flex gap-4" data-solar-form="newsletter">
             <input
               type="email"
               placeholder="Enter your email"

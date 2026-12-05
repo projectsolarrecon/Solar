@@ -29,8 +29,8 @@ export default function AnalyticsInteractions() {
     const start = (e: Event) => {
       if (!e.isTrusted || !(e.target instanceof Element)) return;
       const form = e.target.closest("form");
-      if (!form) return;
-      const type = formType(form);
+      const marked = e.target.closest("[data-solar-form]")?.getAttribute("data-solar-form");
+      const type = marked === "newsletter" || marked === "resource_request" ? marked : form instanceof HTMLFormElement ? formType(form) : null;
       if (type && !started.has(type) && trackEvent("solar_form",{form_type:type,form_stage:"start"})) started.add(type);
     };
     // The existing Netlify form handler dispatches fixed lifecycle names.

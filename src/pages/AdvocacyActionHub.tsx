@@ -1,3 +1,4 @@
+import { useAnalyticsPreference } from "../components/GoogleAnalytics";
 import { trackEvent } from "../utils/analytics";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -114,13 +115,14 @@ export default function AdvocacyActionHub(): JSX.Element {
   ]);
 
   const draftRecorded = useRef(false);
+  const analyticsPreference = useAnalyticsPreference();
   const advocacyEvent = (action: string) => trackEvent("solar_advocacy", {
     advocacy_action: action, policy_topic: positionIds[0], recipient_type: recipientId, message_format: formatId,
   });
   useEffect(() => {
     if (!result) { draftRecorded.current = false; return; }
     if (!draftRecorded.current && advocacyEvent("draft_ready")) draftRecorded.current = true;
-  }, [Boolean(result), recipientId, positionIds[0], formatId]);
+  }, [Boolean(result), recipientId, positionIds[0], formatId, analyticsPreference]);
 
   const choosePosition = (id: AdvocacyPositionId) => {
     const selectedIndex = positionIds.indexOf(id);
