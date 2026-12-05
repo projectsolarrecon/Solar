@@ -7,6 +7,23 @@ const policy = await readFile(new URL("../src/utils/analyticsPolicy.ts", import.
 const { outputText } = ts.transpileModule(policy, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 } });
 const p = await import("data:text/javascript;base64," + Buffer.from(outputText).toString("base64"));
 const allowed = new Set(["/", "/resources/employment-directory", "/advocacy/action-hub"]);
+const eventsSource = await readFile(new URL("../src/utils/analyticsEvents.ts", import.meta.url), "utf8");
+const events = await import("data:text/javascript;base64," + Buffer.from(ts.transpileModule(eventsSource, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 } }).outputText).toString("base64"));
+test("only fixed categories and allowed parameters enter mission events", () => {
+  assert.deepEqual(events.searchPayload("site", "passport jane@example.test", 0), {search_surface:"site",search_topic:"international_travel",result_band:"none"});
+  assert.deepEqual(events.searchPayload("state_registry", "Oregon", 1), {search_surface:"state_registry",search_topic:"state_lookup",state_code:"or",result_band:"one"});
+  assert.deepEqual(events.searchPayload("site", "Jane Doe case 123456", 0), {search_surface:"site",search_topic:"other",result_band:"none"});
+  assert.deepEqual(events.validateEvent("solar_search", {search_surface:"site",search_topic:"other",result_band:"none",raw_query:"private"},allowed), {search_surface:"site",search_topic:"other",result_band:"none"});
+  assert.equal(events.validateEvent("solar_search",{search_surface:"site",search_topic:"Jane Doe",result_band:"none"},allowed),null);
+  assert.equal(events.validateEvent("solar_resource_select",{target_path:"/advocacy/action-hub?context=secret"},allowed),null);
+  assert.equal(events.validateEvent("solar_advocacy",{advocacy_action:"copy",policy_topic:"private"},allowed),null);
+  assert.deepEqual(events.validateEvent("solar_advocacy",{advocacy_action:"copy",policy_topic:"recon",draft:"secret"},allowed),{advocacy_action:"copy",policy_topic:"recon"});
+  assert.equal(events.validateEvent("page_view",{},allowed),null);
+  assert.equal(events.validateEvent("solar_outbound",{resource_domain:"private.example"},allowed),null);
+  assert.equal(events.classifyLink("mailto:private@example.test",p.ORIGIN,allowed),null);
+  assert.deepEqual(events.classifyLink(p.ORIGIN+"/advocacy/action-hub?context=private",p.ORIGIN,allowed),{name:"solar_resource_select",params:{target_path:"/advocacy/action-hub"}});
+  assert.deepEqual(events.classifyLink("https://www.honestjobs.com/for-job-seekers?email=private",p.ORIGIN,allowed),{name:"solar_outbound",params:{resource_id:"honestJobs"}});
+});
 const edge = await import("../netlify/edge-functions/analytics-policy.js");
 
 test("regional policy defaults to US only, fails closed, and is never cached", async () => {
@@ -95,7 +112,7 @@ test("router and consent integration using isolated browser doubles", async () =
       if (fetchFails) throw Error("offline");
       return new Response(JSON.stringify({ mode: region }), { headers: { "Content-Type": "application/json" } });
     };
-    vm.runInNewContext(runtime, { exports, window, document, localStorage, fetch, AbortController, setTimeout, clearTimeout, navigator: { globalPrivacyControl: gpc }, Event: class { constructor(type) { this.type = type; } }, require: (id) => id.includes("analyticsRoutes") ? { ANALYTICS_PATHS: [...allowed] } : p });
+    vm.runInNewContext(runtime, { exports, window, document, localStorage, fetch, AbortController, setTimeout, clearTimeout, navigator: { globalPrivacyControl: gpc }, Event: class { constructor(type) { this.type = type; } }, require: (id) => id.includes("analyticsRoutes") ? { ANALYTICS_PATHS: [...allowed] } : id.includes("analyticsEvents") ? events : p });
     const views = () => (window.dataLayer ?? []).map(a => Array.from(a)).filter(a => a[0] === "event" && a[1] === "page_view");
     return { api: exports, location, window, scripts, views, storage, requests };
   }
@@ -103,6 +120,7 @@ test("router and consent integration using isolated browser doubles", async () =
   us.api.publishPageMetadata("/", "Home");
   assert.equal(us.api.getAnalyticsState(), "pending");
   assert.equal(us.scripts.length, 0);
+  assert.equal(us.api.trackEvent("solar_share",{share_method:"email"}),false);
   await Promise.all([us.api.resolveAnalyticsRegion(), us.api.resolveAnalyticsRegion()]);
   assert.equal(us.api.getAnalyticsState(), "default-enabled");
   assert.equal(us.views().length, 1);
@@ -112,7 +130,13 @@ test("router and consent integration using isolated browser doubles", async () =
   assert.equal(us.requests[0].options.credentials, "omit");
   assert.equal(us.requests[0].options.referrerPolicy, "no-referrer");
   assert.equal(us.storage.has(p.PREFERENCE_KEY), false);
+  assert.equal(us.api.trackEvent("solar_share",{share_method:"email",text:"secret"}),true);
+  const share = Array.from(us.window.dataLayer.at(-1));
+  assert.equal(share[1],"solar_share");
+  assert.equal(share[2].text,undefined);
+  assert.equal(share[2].page_location,p.ORIGIN+"/");
   us.api.setPreference("denied");
+  assert.equal(us.api.trackEvent("solar_share",{share_method:"email"}),false);
   assert.equal(us.api.getAnalyticsState(), "denied");
   assert.equal(us.window["ga-disable-G-T257LDLPRB"], true);
   const optedOut = harness({ region: "default-on", savedPreference: "denied" });

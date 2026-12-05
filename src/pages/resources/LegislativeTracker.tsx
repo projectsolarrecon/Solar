@@ -1,3 +1,4 @@
+import { useSearchAnalytics } from "../../hooks/useSearchAnalytics";
 import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import SEO from "../../components/SEO";
@@ -124,6 +125,8 @@ export default function LegislativeTracker(): JSX.Element {
 
     return items.filter((update) => searchableText(update).includes(q));
   }, [items, query]);
+
+  useSearchAnalytics("legislative_tracker", query, filteredItems.length);
 
   const suggestedSearches = [
     "Florida",

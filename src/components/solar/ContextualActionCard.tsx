@@ -1,3 +1,4 @@
+import { trackEvent } from "../../utils/analytics";
 import { Link } from "react-router-dom";
 import { buildContextualActionHref, type ContextualActionConfig } from "../../data/advocacy/contextualAction";
 import { getPosition, getRecipient } from "../../data/advocacy/actionHubData";
@@ -82,6 +83,7 @@ export default function ContextualActionCard({
         <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
           <Link
             to={href}
+            onClick={() => trackEvent("solar_advocacy", { advocacy_action: "context_open", policy_topic: config.primaryPositionId, recipient_type: config.recipientId, message_format: config.formatId, source_path: config.source.path })}
             className="inline-flex items-center justify-center rounded-xl bg-slate-900 px-5 py-3 text-sm font-bold !text-white no-underline shadow-sm transition hover:bg-slate-800 hover:!text-white"
           >
             {config.recommendation.actionLabel}

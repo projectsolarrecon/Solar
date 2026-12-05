@@ -1,3 +1,4 @@
+import { useSearchAnalytics } from "../../hooks/useSearchAnalytics";
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -52,6 +53,8 @@ export default function StateRegistryHubList(): JSX.Element {
   const filtered = ALL_STATES.filter((name) =>
     name.toLowerCase().includes(search.toLowerCase())
   );
+
+  useSearchAnalytics("state_registry", search, filtered.length);
 
   return (
     <div className="w-full">

@@ -1,3 +1,4 @@
+import { trackEvent } from "../../utils/analytics";
 import React from "react";
 import { Link } from "react-router-dom";
 import {
@@ -95,7 +96,7 @@ const sourceLinks = {
 };
 
 export default function EmploymentDirectory(): JSX.Element {
-  const handlePrint = () => window.print();
+  const handlePrint = () => { trackEvent("solar_print"); window.print(); };
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800">

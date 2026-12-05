@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { trackEvent } from "../utils/analytics";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import SEO from "../components/SEO";
 import ShareBar from "../components/solar/ShareBar";
@@ -112,6 +113,15 @@ export default function AdvocacyActionHub(): JSX.Element {
     personalContext,
   ]);
 
+  const draftRecorded = useRef(false);
+  const advocacyEvent = (action: string) => trackEvent("solar_advocacy", {
+    advocacy_action: action, policy_topic: positionIds[0], recipient_type: recipientId, message_format: formatId,
+  });
+  useEffect(() => {
+    if (!result) { draftRecorded.current = false; return; }
+    if (!draftRecorded.current && advocacyEvent("draft_ready")) draftRecorded.current = true;
+  }, [Boolean(result), recipientId, positionIds[0], formatId]);
+
   const choosePosition = (id: AdvocacyPositionId) => {
     const selectedIndex = positionIds.indexOf(id);
 
@@ -158,6 +168,7 @@ export default function AdvocacyActionHub(): JSX.Element {
   };
 
   const reset = () => {
+    advocacyEvent("reset");
     setSearchParams({}, { replace: true });
     setRecipientId("state-lawmaker");
     setPositionIds([]);
@@ -628,6 +639,7 @@ export default function AdvocacyActionHub(): JSX.Element {
               script={result.script}
               tone="research"
               buttonLabel="Copy draft"
+              onCopied={() => advocacyEvent("copy")}
             />
           </div>
         ) : (
@@ -639,7 +651,7 @@ export default function AdvocacyActionHub(): JSX.Element {
         <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <button
             type="button"
-            onClick={() => window.print()}
+            onClick={() => { if (result) advocacyEvent("print"); else trackEvent("solar_print"); window.print(); }}
             className="rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800"
           >
             Print this page

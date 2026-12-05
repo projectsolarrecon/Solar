@@ -1,9 +1,12 @@
+import { useSearchAnalytics } from "../hooks/useSearchAnalytics";
+import { trackEvent } from "../utils/analytics";
 import React, { useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useSearch } from '../hooks/useSearch';
 
 const SearchBar: React.FC = () => {
   const { query, setQuery, results, isOpen, setIsOpen, clearSearch } = useSearch();
+  useSearchAnalytics("site", query, results.length, isOpen);
   const searchRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -43,7 +46,8 @@ const SearchBar: React.FC = () => {
     setIsOpen(value.length > 0);
   };
 
-  const handleResultClick = () => {
+  const handleResultClick = (url: string) => {
+    trackEvent("solar_search_select", { search_surface: "site", target_path: url });
     clearSearch();
   };
 
@@ -102,7 +106,7 @@ const SearchBar: React.FC = () => {
                 <Link
                   key={result.id}
                   to={result.url}
-                  onClick={handleResultClick}
+                  onClick={() => handleResultClick(result.url)}
                   className="block px-4 py-3 hover:bg-gray-50 border-b border-gray-100 last:border-b-0 transition-colors"
                 >
                   <div className="flex items-start justify-between">

@@ -1,3 +1,4 @@
+import { trackEvent } from "../utils/analytics";
 import SEO from "../components/SEO";
 
 function Contact() {
@@ -46,6 +47,7 @@ function Contact() {
               <form
                 className="space-y-6"
                 name="solar-contact"
+                onSubmit={() => trackEvent("solar_form", { form_type: "contact", form_stage: "attempt" })}
                 method="post"
                 action="/contact"
                 data-netlify="true"

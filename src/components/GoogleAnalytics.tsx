@@ -1,3 +1,4 @@
+import AnalyticsInteractions from "./AnalyticsInteractions";
 import { useEffect, useLayoutEffect, useSyncExternalStore } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { getAnalyticsState, hasPrivacySignal, isProduction, observeRoute, resolveAnalyticsRegion, setPreference, subscribePreference } from "../utils/analytics";
@@ -12,8 +13,11 @@ export default function GoogleAnalytics() {
   useLayoutEffect(() => { observeRoute(pathname); }, [pathname]);
   useEffect(() => { void resolveAnalyticsRegion(); }, []);
 
-  if (!isProduction() || hasPrivacySignal() || preference !== "unset") return null;
+  if (!isProduction()) return null;
+  if (hasPrivacySignal() || preference !== "unset") return <AnalyticsInteractions />;
   return (
+    <>
+    <AnalyticsInteractions />
     <aside aria-label="Optional website analytics" className="border-b border-slate-300 bg-slate-100 text-slate-900 px-4 py-3">
       <div className="mx-auto max-w-6xl flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm max-w-2xl">
@@ -26,5 +30,6 @@ export default function GoogleAnalytics() {
         </div>
       </div>
     </aside>
+    </>
   );
 }
