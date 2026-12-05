@@ -8,6 +8,14 @@ export type AccountabilityItem = {
 
 export const accountabilityWatch: AccountabilityItem[] = [
 {
+  date: "2026-12-01",
+  title: "Accountability Watch — November 2026 Roundup",
+  slug: "2026-12-01",
+  path: "/resources/accountability-watch/2026-12-01",
+  summary: "November’s 29 criminal, civil and institutional developments trace authority and trusted access through households, healthcare, youth programs, law enforcement, politics, religious institutions and public-profile roles. School investigations and major settlements underscore what registry-centered safety narratives leave out.",
+},
+
+{
   date: "2026-11-01",
   title: "Accountability Watch — October 2026 Roundup",
   slug: "2026-11-01",
