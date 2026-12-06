@@ -564,7 +564,7 @@ function Resources() {
             </div>
 
             <div className="max-w-2xl mx-auto">
-              <form className="space-y-6">
+              <form className="space-y-6" data-solar-form="resource_request">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
                     What type of resource are you looking for?
@@ -622,7 +622,7 @@ function Resources() {
           <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
             Get notified when we add new resources, guides, and tools to help you succeed.
           </p>
-          <div className="max-w-md mx-auto flex gap-4">
+          <div className="max-w-md mx-auto flex gap-4" data-solar-form="newsletter">
             <input
               type="email"
               placeholder="Enter your email"

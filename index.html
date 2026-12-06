@@ -41,6 +41,7 @@
     <script type="module" src="/src/main.tsx"></script>
     <script>
       (() => {
+        const formEvent = (form_type, form_stage) => document.dispatchEvent(new CustomEvent("solar:form-lifecycle", { detail: { form_type, form_stage } }));
         const encode = (data) => new URLSearchParams(data).toString();
 
         const submitToNetlify = async (formName, data) => {
@@ -76,12 +77,15 @@
           }
 
           if (button) button.disabled = true;
+          formEvent('resource_request', 'attempt');
           try {
             await submitToNetlify('solar-resource-request', { resourceType, details, email });
+            formEvent('resource_request', 'success');
             form.reset();
             alert('Your resource request has been submitted.');
           } catch (error) {
             console.error(error);
+            formEvent('resource_request', 'error');
             alert('We could not submit your request. Please try again.');
           } finally {
             if (button) button.disabled = false;
@@ -107,12 +111,15 @@
 
           const source = window.location.pathname === '/blog' ? 'Blog page' : 'Resources page';
           button.disabled = true;
+          formEvent('newsletter', 'attempt');
           try {
             await submitToNetlify('solar-newsletter', { email, source });
+            formEvent('newsletter', 'success');
             emailInput.value = '';
             alert('Thank you. Your email has been submitted.');
           } catch (error) {
             console.error(error);
+            formEvent('newsletter', 'error');
             alert('We could not submit your email. Please try again.');
           } finally {
             button.disabled = false;

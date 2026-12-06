@@ -1,3 +1,4 @@
+import { validateEvent } from "./analyticsEvents";
 import { ANALYTICS_PATHS } from "../data/analyticsRoutes";
 import { ORIGIN, MEASUREMENT_ID, PREFERENCE_KEY, readPreference, privacySignal, productionOrigin, safePath, safeReferrer, effectiveState, permitsMeasurement } from "./analyticsPolicy";
 import type { AnalyticsPreference, AnalyticsMode, AnalyticsState } from "./analyticsPolicy";
@@ -218,4 +219,16 @@ function sendPageIfReady() {
   browser().gtag?.("event", "page_view", params);
   previousPage = ORIGIN + metadata.path;
   sent = true;
+}
+
+// Events never initialize analytics independently, replay opted-out activity,
+// or use live location/title in place of a validated metadata-ready page.
+export function trackEvent(name: string, input: Record<string, unknown> = {}): boolean {
+  if (typeof window === "undefined" || !isProduction() || !canCollect() || !initialized || !sent || !metadata || metadata.path !== route || safePath(window.location.pathname, allowed) !== route) return false;
+  const params = validateEvent(name, input, allowed);
+  if (!params) return false;
+  try {
+    browser().gtag?.("event", name, { ...params, ...pageContext(metadata.path, metadata.title) });
+    return true;
+  } catch { return false; }
 }

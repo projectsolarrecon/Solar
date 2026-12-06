@@ -44,7 +44,8 @@ export const useSearch = () => {
       const words = searchTerm.split(' ');
       words.forEach(word => {
         if (word.length > 2) {
-          const regex = new RegExp(`\\b${word}\\b`, 'i');
+          const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const regex = new RegExp(`\\b${escaped}\\b`, 'i');
           if (regex.test(item.title)) score += 3;
           if (regex.test(item.content)) score += 2;
         }

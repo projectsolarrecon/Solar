@@ -1,3 +1,4 @@
+import { trackEvent } from "../../utils/analytics";
 import React, { useState } from "react";
 
 type Tone =
@@ -262,12 +263,14 @@ export function ScriptBox({
   script,
   tone = "neutral",
   buttonLabel = "Copy script",
+  onCopied,
 }: {
   title: string;
   context?: React.ReactNode;
   script: string;
   tone?: Tone;
   buttonLabel?: string;
+  onCopied?: () => void;
 }) {
   const [copied, setCopied] = useState(false);
   const styles = toneStyles[tone] ?? toneStyles.neutral;
@@ -276,6 +279,8 @@ export function ScriptBox({
     try {
       await navigator.clipboard.writeText(script);
       setCopied(true);
+      if (onCopied) onCopied();
+      else trackEvent("solar_script_copy");
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
       setCopied(false);
