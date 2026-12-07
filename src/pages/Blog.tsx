@@ -151,6 +151,9 @@ function Blog() {
           <p className="text-lg md:text-xl text-slate-200 max-w-3xl mx-auto">
             Evidence-based analysis, practical guidance, and thoughtful commentary on sex-offense laws, policy reform, and their impact on individuals and communities.
           </p>
+          <Link to="/blog/archive" className="inline-block mt-5 text-sm font-semibold text-white underline underline-offset-4 hover:text-blue-100">
+            Browse the complete article archive →
+          </Link>
         </div>
       </section>
 
