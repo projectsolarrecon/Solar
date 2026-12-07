@@ -7,6 +7,7 @@ import GoogleAnalytics from './components/GoogleAnalytics';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import Home from "./pages/Home";
 import Blog from "./pages/Blog";
+import BlogArchive from "./pages/BlogArchive";
 import PolicingTheRegistryDisbelievingTheVictim from "./pages/blog/PolicingTheRegistryDisbelievingTheVictim";
 import WhoChecksTheSupremeCourtsClaimsAboutDanger from "./pages/blog/WhoChecksTheSupremeCourtsClaimsAboutDanger";
 import About from "./pages/About";
@@ -166,6 +167,7 @@ function App() {
               <Route path="/advocacy/action-hub" element={<AdvocacyActionHub />} />
               <Route path="/resources" element={<Resources />} />
               <Route path="/blog" element={<Blog />} />
+              <Route path="/blog/archive" element={<BlogArchive />} />
               <Route path="/blog/support-subject-to-moderator-approval" element={<SupportSubjectToModeratorApproval />} />
               <Route path="/blog/pornhub-section-230-csam-accountability" element={<PornhubSection230CsamAccountability />} />
               <Route path="/contact" element={<Contact />} />

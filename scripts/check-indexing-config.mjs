@@ -70,4 +70,30 @@ for (const fragment of forbiddenSitemapFragments) {
   }
 }
 
+const app = await readFile(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
+const blog = await readFile(path.join(ROOT, 'src', 'data', 'blogPosts.ts'), 'utf8');
+const routes = new Set([...app.matchAll(/<Route\b[^>]*\bpath=["']([^"']+)["'][^>]*>/g)].map(match => match[1]));
+const blogPaths = [...blog.matchAll(/(?:\bpath|["']path["'])\s*:\s*["'](\/blog\/[^"']+)["']/g)].map(match => match[1]);
+if (!blogPaths.length) throw new Error('No published blog paths found.');
+for (const route of new Set([...blogPaths, '/blog/archive'])) {
+  if (!routes.has(route) || !sitemap.includes('<loc>' + SITE_ORIGIN + route + '</loc>')) {
+    throw new Error('Missing routed or sitemap-listed blog page: ' + route);
+  }
+}
+const archive = await readFile(path.join(ROOT, 'src', 'pages', 'BlogArchive.tsx'), 'utf8');
+const blogPage = await readFile(path.join(ROOT, 'src', 'pages', 'Blog.tsx'), 'utf8');
+if (!archive.includes('allBlogPosts') || !archive.includes('to={post.path}') || !blogPage.includes('to="/blog/archive"')) {
+  throw new Error('Blog archive must link published metadata from the blog landing page.');
+}
+const redirects = await readFile(path.join(ROOT, 'public', '_redirects'), 'utf8');
+const housingRedirect = /^\/resources\/housing-search\s+\/resources\/housing-search-guide\s+301\s*$/m;
+const fallback = /^\/\*\s+\/index\.html\s+200\s*$/m;
+const redirectMatch = housingRedirect.exec(redirects);
+const fallbackMatch = fallback.exec(redirects);
+if (!redirectMatch || !fallbackMatch || redirectMatch.index > fallbackMatch.index ||
+    sitemap.includes('<loc>' + SITE_ORIGIN + '/resources/housing-search</loc>') ||
+    !sitemap.includes('<loc>' + SITE_ORIGIN + '/resources/housing-search-guide</loc>')) {
+  throw new Error('Legacy housing redirect must precede the SPA fallback and point to the canonical guide.');
+}
+
 console.log('Indexing configuration checks passed.');

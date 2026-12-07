@@ -1,2 +1,3 @@
 /admin/*    /admin/:splat    200
+/resources/housing-search    /resources/housing-search-guide    301
 /*          /index.html      200
