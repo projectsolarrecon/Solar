@@ -1,0 +1,7 @@
+[context.branch-deploy]
+  command = "node scripts/preview-check.mjs"
+  publish = "preview-check"
+
+[context.deploy-preview]
+  command = "node scripts/preview-check.mjs"
+  publish = "preview-check"
