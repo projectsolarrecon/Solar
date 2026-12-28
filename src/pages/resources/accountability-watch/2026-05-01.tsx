@@ -275,7 +275,7 @@ export default function AccountabilityWatch20260501() {
         </div>
 
         <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
-          <ShareBar />
+          <ShareBar title={pageTitle} url="https://thesolarproject.org/resources/accountability-watch/2026-05-01" />
 
           <Section title="At a Glance" eyebrow="Pattern summary">
             <div className="space-y-4 text-[16px] leading-8 text-slate-800">

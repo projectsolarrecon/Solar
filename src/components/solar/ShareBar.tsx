@@ -27,9 +27,9 @@ function RedditLogo({ size = 18, className = "" }: { size?: number; className?: 
   );
 }
 
-export default function ShareBar() {
-  const href = typeof window !== "undefined" ? window.location.href : "";
-  const text = typeof document !== "undefined" ? document.title : "Check this out";
+export default function ShareBar({ title, url }: { title?: string; url?: string }) {
+  const href = url ?? (typeof window !== "undefined" ? window.location.href : "");
+  const text = title ?? (typeof document !== "undefined" ? document.title : "Check this out");
   const u = encodeURIComponent(href);
   const t = encodeURIComponent(text);
 
