@@ -5,3 +5,6 @@
 [context.deploy-preview]
   command = "node scripts/preview-check.mjs"
   publish = "preview-check"
+
+[context."solar2/integration".environment]
+  NETLIFY_PRERENDER_ENABLED = "false"

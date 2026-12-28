@@ -4,6 +4,7 @@ const {CONTEXT, BRANCH, PULL_REQUEST} = process.env;
 assert.equal(CONTEXT, 'branch-deploy');
 assert.equal(BRANCH, 'solar2/integration');
 assert.equal(PULL_REQUEST, 'false');
+assert.equal(process.env.NETLIFY_PRERENDER_ENABLED, 'false', 'Preview requires the prerender build override');
 mkdirSync('preview-check');
 const files = {
   '_headers': "/*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n  Content-Security-Policy: default-src 'none'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'\n",
