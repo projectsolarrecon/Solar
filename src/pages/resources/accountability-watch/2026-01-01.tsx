@@ -279,10 +279,7 @@ export default function AccountabilityWatch20260101() {
         </div>
 
         <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
-          <ShareBar
-            title="Accountability Watch — December 2025 Roundup"
-            text="December 2025 Accountability Watch roundup from The SOLAR Project."
-          />
+          <ShareBar />
 
           <Section title="At a Glance" eyebrow="What the month shows">
             <div className="space-y-5 text-sm leading-7 text-slate-800">

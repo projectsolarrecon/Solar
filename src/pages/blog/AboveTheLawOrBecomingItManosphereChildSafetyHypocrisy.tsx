@@ -5,7 +5,7 @@ import { BandHeader, Callout, PullQuote, Divider } from "../../components/solar"
 
 const linkCls = "text-blue-700 underline underline-offset-2 hover:text-blue-900";
 
-export default function AboveTheLawOrBecomingItManosphereChildSafetyHypocrisy(): JSX.Element {
+export default function AboveTheLawOrBecomingItManosphereChildSafetyHypocrisy(): React.JSX.Element {
   return (
     <BlogLayout
       title="Above the Law, or Becoming It: The Manosphere’s Child-Safety Hypocrisy"

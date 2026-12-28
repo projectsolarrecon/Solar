@@ -10,7 +10,7 @@ import {
   FileText,
   Hammer,
   Laptop,
-  MapPinned,
+
   Megaphone,
   Phone,
   PiggyBank,
@@ -29,7 +29,7 @@ import {
   GuideProse,
   GuideCallout,
   GuideIntro,
-  PullQuoteBlock,
+
   SoftDivider,
   QuickStartPanel,
   GuideChecklist,
@@ -75,7 +75,7 @@ const sourceLinks = {
   redditAutoDetailing: "https://www.reddit.com/r/AutoDetailing/",
 };
 
-export default function SmallBusinessGuide(): JSX.Element {
+export default function SmallBusinessGuide(): React.JSX.Element {
   const handlePrint = () => window.print();
 
   return (

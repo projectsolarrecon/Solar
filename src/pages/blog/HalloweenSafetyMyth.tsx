@@ -2,7 +2,7 @@ import React from "react"; import { Link } from "react-router-dom"; import BlogL
 
 const linkCls = "text-blue-700 underline underline-offset-2 hover:text-blue-900";
 
-export default function HalloweenSafetyMyth(): JSX.Element { return ( <BlogLayout
+export default function HalloweenSafetyMyth(): React.JSX.Element { return ( <BlogLayout
 title="Trick or Treat: How America’s Halloween ‘safety’ rituals trick the public with fear"
 description="Examining how Halloween ‘safety’ laws fixate on registries while ignoring the real public threat: impaired drivers."
 keywords="Halloween safety, registry laws, public policy, impaired driving, NHTSA, First Amendment, McClendon v. Long"

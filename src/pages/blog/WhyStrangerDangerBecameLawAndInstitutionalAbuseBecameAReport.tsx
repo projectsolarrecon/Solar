@@ -5,7 +5,7 @@ import { BandHeader, Callout, PullQuote, Divider } from "../../components/solar"
 
 const linkCls = "text-blue-700 underline underline-offset-2 hover:text-blue-900";
 
-export default function WhyStrangerDangerBecameLawAndInstitutionalAbuseBecameAReport(): JSX.Element {
+export default function WhyStrangerDangerBecameLawAndInstitutionalAbuseBecameAReport(): React.JSX.Element {
   return (
     <BlogLayout
       title="Why Stranger Danger Became Law and Institutional Abuse Became a Report"

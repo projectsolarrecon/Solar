@@ -810,7 +810,7 @@ export default function StateProcessGuide(): React.JSX.Element {
 
           <GuideIconList
             title="Authority check"
-            columns={4}
+            columns={1}
             items={[
               {
                 icon: <span aria-hidden="true">⚖️</span>,

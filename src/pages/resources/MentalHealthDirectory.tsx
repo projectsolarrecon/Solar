@@ -563,7 +563,7 @@ const sourceLinks: DirectoryResource[] = [
   },
 ];
 
-export default function MentalHealthDirectory(): JSX.Element {
+export default function MentalHealthDirectory(): React.JSX.Element {
   const [stateQuery, setStateQuery] = useState("");
   const [showAllStates, setShowAllStates] = useState(false);
 

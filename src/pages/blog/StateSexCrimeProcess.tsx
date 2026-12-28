@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import SEO from "../../components/SEO";
 
-export default function StateSexCrimeProcess(): JSX.Element {
+export default function StateSexCrimeProcess(): React.JSX.Element {
   return (
     <div className="bg-white">
       <SEO 

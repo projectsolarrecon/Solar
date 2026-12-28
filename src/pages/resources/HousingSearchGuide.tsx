@@ -32,7 +32,7 @@ const sourceLinks = {
   lscLegalHelp: "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
 };
 
-export default function HousingSearchGuide(): JSX.Element {
+export default function HousingSearchGuide(): React.JSX.Element {
   const handlePrint = () => window.print();
 
   return (

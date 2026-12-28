@@ -53,7 +53,7 @@ function SourceCard({ id }: { id: ResearchSourceId }) {
   );
 }
 
-export default function ResearchDataResources(): JSX.Element {
+export default function ResearchDataResources(): React.JSX.Element {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800">
       <SEO title="Research & Data Resources | The SOLAR Project"

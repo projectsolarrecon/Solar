@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
 import { getRecentPosts } from "../data/blogPosts";
 
-export default function Home(): JSX.Element {
+export default function Home(): React.JSX.Element {
   // Featured resources data
   const featuredResources = [
     {

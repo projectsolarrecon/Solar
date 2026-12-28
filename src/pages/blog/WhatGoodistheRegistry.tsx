@@ -38,7 +38,7 @@ const contextualAction: ContextualActionConfig = {
   },
 };
 
-export default function WhatGoodistheRegistry(): JSX.Element {
+export default function WhatGoodistheRegistry(): React.JSX.Element {
   return (
     <BlogLayout
       title="What Good Is the Registry?"

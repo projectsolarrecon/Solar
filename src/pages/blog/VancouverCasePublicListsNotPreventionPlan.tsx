@@ -5,7 +5,7 @@ import { BandHeader, Callout, Divider } from "../../components/solar";
 
 const linkCls = "text-blue-700 underline underline-offset-2 hover:text-blue-900";
 
-export default function VancouverCasePublicListsNotPreventionPlan(): JSX.Element {
+export default function VancouverCasePublicListsNotPreventionPlan(): React.JSX.Element {
   return (
     <BlogLayout
       title="The Vancouver Case Shows Why Public Lists Are Not a Prevention Plan"

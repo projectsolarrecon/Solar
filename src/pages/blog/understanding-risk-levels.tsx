@@ -21,7 +21,7 @@ export default function UnderstandingRiskLevels() {
         "SORNA",
         "recidivism",
         "static-99r",
-      ]}
+      ].join(",")}
       date="2025-12-12"
       readTime="11 min"
       badge="📝 BLOG"
@@ -48,7 +48,7 @@ export default function UnderstandingRiskLevels() {
           When lawmakers created classification systems in the 1990s and 2000s, they claimed they were building a scientific way to identify people who might pose ongoing danger. But most current systems are <strong>not scientific at all</strong> — and some aren’t even based on risk.
         </p>
 
-        <SectionCard variant="info">
+        <SectionCard>
           <h3 className="text-lg font-semibold mb-3">
             A. The federal system (SORNA) is offense-based, not risk-based
           </h3>
@@ -116,7 +116,7 @@ export default function UnderstandingRiskLevels() {
         {/* SECTION 2 */}
         <BandHeader title="2. What Risk Levels Actually Control in Daily Life" icon="🏠" />
 
-        <SectionCard variant="info">
+        <SectionCard>
           <h3 className="text-lg font-semibold mb-3">A. How long you must register</h3>
           <p>
             SORNA sets federal minimums:
@@ -142,7 +142,7 @@ export default function UnderstandingRiskLevels() {
           </p>
         </SectionCard>
 
-        <SectionCard variant="info">
+        <SectionCard>
           <h3 className="text-lg font-semibold mb-3">B. Whether you appear on the public website</h3>
           <p>
             Some states list everyone; others list only certain levels. There is <strong>no national standard</strong>, and being “high risk” doesn’t always mean public posting.
@@ -160,7 +160,7 @@ export default function UnderstandingRiskLevels() {
           </p>
         </SectionCard>
 
-        <SectionCard variant="info">
+        <SectionCard>
           <h3 className="text-lg font-semibold mb-3">C. Housing restrictions and residency zones</h3>
           <p>
             Residency bans are among the most damaging impacts of classification systems. CASOMB found they increased homelessness and risk factors, without reducing reoffending.
@@ -193,7 +193,7 @@ export default function UnderstandingRiskLevels() {
         {/* SECTION 3 */}
         <BandHeader title="3. Why Risk Scores Are Often Misleading or Wrong" icon="⚖️" />
 
-        <SectionCard variant="info">
+        <SectionCard>
           <h3 className="text-lg font-semibold mb-3">A. Group predictions ≠ individual predictions</h3>
           <p>
             Static-99R was designed to predict how <strong>groups</strong> behave — not individuals.
@@ -211,14 +211,14 @@ export default function UnderstandingRiskLevels() {
           </p>
         </SectionCard>
 
-        <SectionCard variant="info">
+        <SectionCard>
           <h3 className="text-lg font-semibold mb-3">B. One point can change your life</h3>
           <p>
             A tiny numerical difference in score can shift someone into a “high-risk” category — even when the real-world risk difference is negligible.
           </p>
         </SectionCard>
 
-        <SectionCard variant="info">
+        <SectionCard>
           <h3 className="text-lg font-semibold mb-3">C. Risk drops sharply over time</h3>
           <p>
             Desistance research shows that after 10–15 years offense-free, reoffense risk declines dramatically and becomes similar to nonsexual felonies.
@@ -236,7 +236,7 @@ export default function UnderstandingRiskLevels() {
           </p>
         </SectionCard>
 
-        <SectionCard variant="info">
+        <SectionCard>
           <h3 className="text-lg font-semibold mb-3">
             D. Some tools overpredict the “high-risk” category
           </h3>
@@ -262,7 +262,7 @@ export default function UnderstandingRiskLevels() {
         {/* SECTION 4 */}
         <BandHeader title="4. State vs. Federal: Why Your Risk Level Changes When You Move" icon="🧭" />
 
-        <SectionCard variant="info">
+        <SectionCard>
           <ul className="list-disc list-inside mt-4">
             <li>“I was Level 1, now I’m Level 3.”</li>
             <li>“Why did my duration increase?”</li>
@@ -286,7 +286,7 @@ export default function UnderstandingRiskLevels() {
 
         {/* SECTION 5 */}
         <BandHeader title="5. The Real-World Consequences: Housing, Stability & Safety" icon="🏚️" />
-<SectionCard variant="info">
+<SectionCard>
           <h3 className="text-lg font-semibold mb-3">A. Homelessness is the most documented outcome</h3>
           <p>
             CASOMB found an <strong>800% increase</strong> in homelessness among registrants after
@@ -305,7 +305,7 @@ export default function UnderstandingRiskLevels() {
           </p>
         </SectionCard>
 
-        <SectionCard variant="info">
+        <SectionCard>
           <h3 className="text-lg font-semibold mb-3">
             B. High-risk labels often create instability, not safety
           </h3>
@@ -315,7 +315,7 @@ export default function UnderstandingRiskLevels() {
           </p>
         </SectionCard>
 
-        <SectionCard variant="info">
+        <SectionCard>
           <h3 className="text-lg font-semibold mb-3">C. Families are caught in the blast radius</h3>
           <p>
             Partners and children often face landlord rejections, loss of housing, and social harassment.
@@ -330,7 +330,7 @@ export default function UnderstandingRiskLevels() {
         {/* SECTION 6 */}
         <BandHeader title="6. What the Research Really Says About Reoffending" icon="📈" />
 
-        <SectionCard variant="info">
+        <SectionCard>
           <ul className="list-disc list-inside mt-2">
             <li>
               92.3 % of people released for a sexual offense were not rearrested for another sexual
@@ -372,7 +372,7 @@ export default function UnderstandingRiskLevels() {
         {/* SECTION 7 */}
         <BandHeader title="7. What People Should Actually Expect" icon="💡" />
 
-        <SectionCard variant="info">
+        <SectionCard>
           <ul className="list-disc list-inside mt-2">
             <li>Your classification may not reflect who you are.</li>
             <li>Your level may change if you move states.</li>
@@ -387,7 +387,7 @@ export default function UnderstandingRiskLevels() {
 
         {/* SECTION 8 */}
         <BandHeader title="8. Bottom Line" icon="✅" />
-        <SectionCard variant="info">
+        <SectionCard>
           <p>
             Risk classifications were originally marketed as public-safety tools. But today they often 
             overstate danger, ignore desistance, create homelessness, destabilize families, vary wildly 

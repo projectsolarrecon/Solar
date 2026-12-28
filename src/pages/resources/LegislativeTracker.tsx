@@ -88,7 +88,7 @@ function searchableText(update: LegislativeUpdateMeta) {
   );
 }
 
-export default function LegislativeTracker(): JSX.Element {
+export default function LegislativeTracker(): React.JSX.Element {
   const [latestTeasers, setLatestTeasers] = useState<Teasers>(null);
   const [query, setQuery] = useState("");
 

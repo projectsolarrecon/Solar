@@ -170,7 +170,7 @@ const federalStages = [
   },
 ];
 
-export default function FederalProcessGuide(): JSX.Element {
+export default function FederalProcessGuide(): React.JSX.Element {
   const handlePrint = () => window.print();
 
   return (
@@ -895,7 +895,7 @@ export default function FederalProcessGuide(): JSX.Element {
 
           <GuideIconList
             title="Authority check"
-            columns={4}
+            columns={1}
             items={[
               {
                 icon: <span aria-hidden="true">⚖️</span>,

@@ -42,7 +42,7 @@ function NotFound({ message }: { message: string }) {
   );
 }
 
-export default function StateRegistryStatePage(): JSX.Element {
+export default function StateRegistryStatePage(): React.JSX.Element {
   const params = useParams();
 
   // Your router uses :state — still support :code and wildcard for safety

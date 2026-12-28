@@ -53,7 +53,7 @@ function ExternalGuideLink({
 }: {
   href: string;
   children: React.ReactNode;
-}): JSX.Element {
+}): React.JSX.Element {
   return (
     <a
       href={href}
@@ -72,7 +72,7 @@ function InternalGuideLink({
 }: {
   to: string;
   children: React.ReactNode;
-}): JSX.Element {
+}): React.JSX.Element {
   return (
     <Link to={to} className={inlineLinkClass}>
       {children}
@@ -80,7 +80,7 @@ function InternalGuideLink({
   );
 }
 
-export default function ResourceGuideSandbox(): JSX.Element {
+export default function ResourceGuideSandbox(): React.JSX.Element {
   const handlePrint = () => window.print();
 
   return (
@@ -1206,7 +1206,7 @@ What method should I use now, and can the office document that I attempted to re
           </GuideProse>
 
           <OverviewCards
-            columns={1}
+            columns={3}
             cards={[
               {
                 eyebrow: "Level 1",

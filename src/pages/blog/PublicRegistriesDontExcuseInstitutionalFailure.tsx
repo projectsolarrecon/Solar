@@ -5,7 +5,7 @@ import { BandHeader, Callout, Divider } from "../../components/solar";
 
 const linkCls = "text-blue-700 underline underline-offset-2 hover:text-blue-900";
 
-export default function PublicRegistriesDontExcuseInstitutionalFailure(): JSX.Element {
+export default function PublicRegistriesDontExcuseInstitutionalFailure(): React.JSX.Element {
   return (
     <BlogLayout
       title="Public Registries Don’t Excuse Institutional Failure"

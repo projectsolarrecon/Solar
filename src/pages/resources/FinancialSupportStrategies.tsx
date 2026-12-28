@@ -50,7 +50,7 @@ const sourceLinks = {
   acfChildSupportOrder: "https://acf.gov/css/faq/my-income-has-changed-can-my-order-be-revised",
 };
 
-export default function FinancialSupportStrategies(): JSX.Element {
+export default function FinancialSupportStrategies(): React.JSX.Element {
   const handlePrint = () => window.print();
 
   return (

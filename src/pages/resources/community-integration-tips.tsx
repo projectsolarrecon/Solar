@@ -47,7 +47,7 @@ const sourceLinks = {
   samhsaHelpline: "https://www.samhsa.gov/find-help/helplines/national-helpline",
 };
 
-export default function CommunityIntegrationGuide(): JSX.Element {
+export default function CommunityIntegrationGuide(): React.JSX.Element {
   const handlePrint = () => window.print();
 
   return (

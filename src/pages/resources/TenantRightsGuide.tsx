@@ -97,7 +97,7 @@ const sourceLinks = {
 const inlineLinkClass =
   "font-medium text-blue-700 underline decoration-blue-600 underline-offset-2 hover:text-blue-900 hover:decoration-blue-900";
 
-export default function TenantRightsGuide(): JSX.Element {
+export default function TenantRightsGuide(): React.JSX.Element {
   const handlePrint = () => window.print();
 
   return (

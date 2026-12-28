@@ -45,7 +45,7 @@ function PullQuote({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function InsideTheHouse(): JSX.Element {
+export default function InsideTheHouse(): React.JSX.Element {
   return (
     <BlogLayout
       title="The Call Is Coming from Inside the House"

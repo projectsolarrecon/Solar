@@ -39,7 +39,7 @@ const contextualAction: ContextualActionConfig = {
   },
 };
 
-export default function WhyWePublishAccountabilityWatch(): JSX.Element {
+export default function WhyWePublishAccountabilityWatch(): React.JSX.Element {
   return (
     <BlogLayout
       title="Why We Publish Accountability Watch"

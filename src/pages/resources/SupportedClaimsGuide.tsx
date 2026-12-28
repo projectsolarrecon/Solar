@@ -802,7 +802,7 @@ function claimTypeClasses(type: ClaimType): string {
   }
 }
 
-function renderSourceTrail(sourceIds: string[]): JSX.Element {
+function renderSourceTrail(sourceIds: string[]): React.JSX.Element {
   return (
     <>
       {sourceIds.map((sourceId, index) => {
@@ -830,7 +830,7 @@ function renderSourceTrail(sourceIds: string[]): JSX.Element {
   );
 }
 
-export default function SupportedClaimsGuide(): JSX.Element {
+export default function SupportedClaimsGuide(): React.JSX.Element {
   const handlePrint = () => window.print();
 
   return (

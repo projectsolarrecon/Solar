@@ -59,7 +59,7 @@ const sourceLinks = {
     "https://www.eeoc.gov/laws/guidance/enforcement-guidance-consideration-arrest-and-conviction-records-employment-decisions",
 };
 
-export default function JobSearchGuide(): JSX.Element {
+export default function JobSearchGuide(): React.JSX.Element {
   const handlePrint = () => window.print();
 
   return (

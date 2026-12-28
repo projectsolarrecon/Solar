@@ -27,7 +27,7 @@ const contextualAction: ContextualActionConfig = {
   }
 };
 
-export default function PolicingTheRegistryDisbelievingTheVictim(): JSX.Element {
+export default function PolicingTheRegistryDisbelievingTheVictim(): React.JSX.Element {
   return (
     <BlogLayout
       title="Policing the Registry, Disbelieving the Victim"

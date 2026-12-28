@@ -39,7 +39,7 @@ const contextualAction: ContextualActionConfig = {
   },
 };
 
-export default function WhatDoesASexOffenderLookLike(): JSX.Element {
+export default function WhatDoesASexOffenderLookLike(): React.JSX.Element {
   return (
     <BlogLayout
       title="What Does a Sex Offender Look Like?"

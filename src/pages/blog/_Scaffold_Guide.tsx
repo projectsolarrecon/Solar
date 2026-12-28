@@ -13,7 +13,7 @@ import {
 
 const linkCls = "text-blue-700 underline underline-offset-2 hover:text-blue-900";
 
-export default function _Scaffold_Guide(): JSX.Element {
+export default function _Scaffold_Guide(): React.JSX.Element {
   return (
     <GuideLayout
       title="(Guide Title Goes Here)"

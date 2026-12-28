@@ -1,4 +1,4 @@
-import * as React from "react";
+
 
 type DividerProps = {
   /** Optional text label centered on the divider */

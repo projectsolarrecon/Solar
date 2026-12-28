@@ -1150,7 +1150,7 @@ const actionCenterItems: ActionLink[] = [
   },
 ];
 
-export default function LegislativeTrackerAugust2026(): JSX.Element {
+export default function LegislativeTrackerAugust2026(): React.JSX.Element {
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const copyText = async (id: string, text: string) => {

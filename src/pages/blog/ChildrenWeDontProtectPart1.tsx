@@ -12,7 +12,7 @@ import {
 const linkCls =
   "text-blue-700 underline underline-offset-2 hover:text-blue-900";
 
-export default function ChildrenWeDontProtectPart1(): JSX.Element {
+export default function ChildrenWeDontProtectPart1(): React.JSX.Element {
   return (
     <BlogLayout
       title="THE CHILDREN WE DON’T PROTECT"

@@ -1,9 +1,9 @@
   import React from "react";
 import { Link } from "react-router-dom";
 import SEO from "../../components/SEO";
-import BlogContent from "../../components/BlogContent";
 
-export default function WhenSomeoneYouLoveIsAccused(): JSX.Element {
+
+export default function WhenSomeoneYouLoveIsAccused(): React.JSX.Element {
   return (
     <div className="bg-white">
       <SEO 

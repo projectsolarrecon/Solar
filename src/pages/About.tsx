@@ -2,6 +2,7 @@ import SEO from "../components/SEO";
 import { Link } from "react-router-dom";
 
 function About() {
+  /* Preserved unpublished values from the original About page.
   const values = [
     {
       title: "Dignity",
@@ -24,6 +25,7 @@ function About() {
       icon: "🤝"
     }
   ];
+  */
 
   return (
     <div className="bg-white">

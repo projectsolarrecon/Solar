@@ -5,7 +5,7 @@ import { BandHeader, Callout, PullQuote, Divider } from "../../components/solar"
 
 const linkCls = "text-blue-700 underline underline-offset-2 hover:text-blue-900";
 
-export default function CallingEverythingPedophiliaDoesNotProtectChildren(): JSX.Element {
+export default function CallingEverythingPedophiliaDoesNotProtectChildren(): React.JSX.Element {
   return (
     <BlogLayout
       title="Calling Everything Pedophilia Does Not Protect Children"

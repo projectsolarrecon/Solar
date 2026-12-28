@@ -228,7 +228,7 @@ const watchlist: WatchItemData[] = [
 
 const actionCenterItems = developments.filter((d) => d.action).slice(0, 3).map((d) => d.action!) as ActionLink[];
 
-export default function LegislativeTrackerGoldenTemplateThroughlinePreview(): JSX.Element {
+export default function LegislativeTrackerGoldenTemplateThroughlinePreview(): React.JSX.Element {
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const copyText = async (id: string, text: string) => {

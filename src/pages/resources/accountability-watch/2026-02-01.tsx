@@ -260,11 +260,7 @@ const AccountabilityWatch2026_02_01: React.FC = () => {
           </header>
 
           <div className="mt-6">
-            <ShareBar
-              title={pageTitle}
-              url="/resources/accountability-watch/2026-02-01"
-              description="January 2026 roundup of authority, access, and institutional-accountability cases involving sexual offenses and child exploitation."
-            />
+            <ShareBar />
           </div>
 
           <div className="mt-8 space-y-8">

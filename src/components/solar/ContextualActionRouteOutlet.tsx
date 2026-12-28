@@ -220,7 +220,7 @@ function CompactContextualAction({
   config,
 }: {
   config: ContextualRouteAction;
-}): JSX.Element {
+}): React.JSX.Element {
   const href = buildContextualActionHref(config);
 
   return (
@@ -249,7 +249,7 @@ function CompactContextualAction({
   );
 }
 
-export default function ContextualActionRouteOutlet(): JSX.Element | null {
+export default function ContextualActionRouteOutlet(): React.JSX.Element | null {
   const { pathname } = useLocation();
   const config = contextualActionsByPath[pathname];
   const [portalTarget, setPortalTarget] = useState<HTMLElement | null>(null);

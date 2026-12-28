@@ -88,7 +88,7 @@ const externalLinkProps = {
   rel: "noopener noreferrer",
 };
 
-export default function InternationalTravelGuide(): JSX.Element {
+export default function InternationalTravelGuide(): React.JSX.Element {
   const handlePrint = () => window.print();
 
   return (

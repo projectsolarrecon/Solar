@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { AnalyticsHelmet as Helmet } from "../../../components/AnalyticsHelmet";
-import { Scale, Shield, FileText, Quote, Info } from 'lucide-react';
+import { Scale, Shield, FileText, Info } from 'lucide-react';
 import ShareBar from '../../../components/solar/ShareBar';
 
 export const teaserHighlights = [
@@ -98,13 +98,6 @@ const Section: React.FC<{
     </header>
     <div className="space-y-4 text-sm text-slate-800">{children}</div>
   </section>
-);
-
-const PullQuote: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <figure className="border-l-4 border-slate-400 pl-4 text-sm italic text-slate-700">
-    <Quote className="mb-2 h-4 w-4 text-slate-400" />
-    <blockquote>{children}</blockquote>
-  </figure>
 );
 
 const CaseRow: React.FC<CaseRowProps> = ({
@@ -209,10 +202,7 @@ const AccountabilityWatch2025_12_06: React.FC = () => {
                     <p>All defendants are presumed innocent unless and until proven guilty.</p>
                   </div>
                 </div>
-                <ShareBar
-                  title={pageTitle}
-                  url="https://solarcoalition.org/resources/accountability-watch/2025-12-06"
-                />
+                <ShareBar title={pageTitle} url="https://thesolarproject.org/resources/accountability-watch/2025-12-06" />
               </div>
             </div>
           </div>

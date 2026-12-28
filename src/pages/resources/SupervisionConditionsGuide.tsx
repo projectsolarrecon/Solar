@@ -187,7 +187,7 @@ const resourceLinks = [
 const linkClass =
   "font-semibold text-slate-900 underline decoration-slate-400 underline-offset-4 hover:text-slate-700";
 
-export default function SupervisionConditionsGuide(): JSX.Element {
+export default function SupervisionConditionsGuide(): React.JSX.Element {
   const handlePrint = () => window.print();
 
   return (

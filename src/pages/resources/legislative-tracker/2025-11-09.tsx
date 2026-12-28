@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+
 import SEO from '../../../components/SEO';
 
-export default function LegislativeTracker_2025_11_09(): JSX.Element {
-  const [copied, setCopied] = useState<string | null>(null);
+export default function LegislativeTracker_2025_11_09(): React.JSX.Element {
+  const [, setCopied] = useState<string | null>(null);
 
   const handlePrint = () => {
     if (typeof window !== 'undefined') window.print();

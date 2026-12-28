@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { suggestInternalLinks, getRelatedPosts } from '../utils/internalLinking';
+import {  getRelatedPosts } from '../utils/internalLinking';
 
 interface BlogContentProps {
   children: React.ReactNode;
@@ -8,7 +8,7 @@ interface BlogContentProps {
   title: string;
 }
 
-const BlogContent: React.FC<BlogContentProps> = ({ children, currentPostPath, title }) => {
+const BlogContent: React.FC<BlogContentProps> = ({ children, currentPostPath,  }) => {
   // Get content as string for analysis (simplified approach)
   const contentString = React.Children.toArray(children).join(' ');
   const relatedPosts = getRelatedPosts(contentString, currentPostPath);

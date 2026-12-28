@@ -10,7 +10,7 @@ import Checklist from "../../components/solar/Checklist";
 
 const linkCls = "text-blue-700 underline underline-offset-2 hover:text-blue-900";
 
-export default function PolicyAlternativesResidencyRestrictions(): JSX.Element {
+export default function PolicyAlternativesResidencyRestrictions(): React.JSX.Element {
   return (
     <GuideLayout
       title="Policy Alternatives to Residency Restrictions"

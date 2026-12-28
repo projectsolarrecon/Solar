@@ -280,7 +280,7 @@ export default function AccountabilityWatch20260801() {
         </div>
 
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-          <ShareBar title="Accountability Watch — July 2026 Roundup" />
+          <ShareBar />
 
           <div className="mt-8 space-y-8">
             <Section title="At a Glance" eyebrow="Pattern summary">

@@ -39,7 +39,7 @@ const contextualAction: ContextualActionConfig = {
   jurisdiction: "Florida",
 };
 
-export default function TheRegistryTheCourtReviewedNoLongerExists(): JSX.Element {
+export default function TheRegistryTheCourtReviewedNoLongerExists(): React.JSX.Element {
   return (
     <BlogLayout
       title="The Registry the Court Reviewed No Longer Exists"

@@ -9,7 +9,7 @@ export default function ContextualActionCard({
 }: {
   config: ContextualActionConfig;
   className?: string;
-}): JSX.Element {
+}): React.JSX.Element {
   const recipient = config.recipientId
     ? getRecipient(config.recipientId)
     : undefined;

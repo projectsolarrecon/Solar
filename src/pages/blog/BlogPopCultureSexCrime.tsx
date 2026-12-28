@@ -11,7 +11,7 @@ import {
 
 const linkCls = "text-blue-700 underline underline-offset-2 hover:text-blue-900";
 
-export default function BlogPopCultureSexCrime(): JSX.Element {
+export default function BlogPopCultureSexCrime(): React.JSX.Element {
   return (
     <BlogLayout
       title="Red Carpets and Registries: Classics and Cancel Culture"

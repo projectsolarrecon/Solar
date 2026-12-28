@@ -7,7 +7,7 @@ import {
   BookOpen,
   CheckCircle,
   GraduationCap,
-  Globe,
+
   Database,
   Plane,
   Shield,

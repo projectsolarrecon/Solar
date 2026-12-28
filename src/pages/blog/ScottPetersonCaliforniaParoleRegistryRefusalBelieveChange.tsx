@@ -39,7 +39,7 @@ const contextualAction: ContextualActionConfig = {
   },
 };
 
-export default function ScottPetersonCaliforniaParoleRegistryRefusalBelieveChange(): JSX.Element {
+export default function ScottPetersonCaliforniaParoleRegistryRefusalBelieveChange(): React.JSX.Element {
   return (
     <BlogLayout
       title="Scott Peterson, California Parole, and the Registry’s Refusal to Believe in Change"
