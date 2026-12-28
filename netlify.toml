@@ -1,10 +1,14 @@
+# These checks apply only to integration review builds.
 [context.branch-deploy]
   command = "node scripts/preview-check.mjs"
-  publish = "preview-check"
+  publish = "review-site"
+
+[context."solar2/integration".environment]
+  NETLIFY_PRERENDER_ENABLED = "false"
 
 [context.deploy-preview]
   command = "node scripts/preview-check.mjs"
-  publish = "preview-check"
+  publish = "review-site"
 
-[context."solar2/integration".environment]
+[context.deploy-preview.environment]
   NETLIFY_PRERENDER_ENABLED = "false"
