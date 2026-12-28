@@ -2,7 +2,7 @@
 import { Link } from 'react-router-dom';
 import SEO from '../../components/SEO';
 
-export default function HighProfileCasesStrangerDanger(): JSX.Element {
+export default function HighProfileCasesStrangerDanger(): React.JSX.Element {
   return (
     <div className="min-h-screen bg-white">
       <SEO 

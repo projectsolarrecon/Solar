@@ -2,7 +2,7 @@
 import { Link } from 'react-router-dom';
 import SEO from '../../components/SEO';
 
-export default function TheEnforcers(): JSX.Element {
+export default function TheEnforcers(): React.JSX.Element {
   return (
     <div className="min-h-screen bg-white">
       <SEO 

@@ -39,7 +39,7 @@ const contextualAction: ContextualActionConfig = {
   },
 };
 
-export default function EveryoneSawTheWarningSigns(): JSX.Element {
+export default function EveryoneSawTheWarningSigns(): React.JSX.Element {
   return (
     <BlogLayout
       title="Everyone Saw the Warning Signs"

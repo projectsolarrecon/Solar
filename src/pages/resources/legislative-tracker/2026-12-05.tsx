@@ -1052,7 +1052,7 @@ const actionCenterItems = developments
   .slice(0, 3)
   .map((d) => d.action!) as ActionLink[];
 
-export default function LegislativeTrackerNovember2026(): JSX.Element {
+export default function LegislativeTrackerNovember2026(): React.JSX.Element {
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const copyText = async (id: string, text: string) => {

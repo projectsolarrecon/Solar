@@ -5,7 +5,7 @@ import { BandHeader, Callout, PullQuote, Divider, ShareBar } from "../../compone
 
 const linkCls = "text-blue-700 underline underline-offset-2 hover:text-blue-900";
 
-export default function WhatPrisonIsActuallyLike(): JSX.Element {
+export default function WhatPrisonIsActuallyLike(): React.JSX.Element {
   return (
     <BlogLayout
       title="What Prison Is Actually Like for People with Sex-Offense Convictions"

@@ -114,7 +114,7 @@ const sourceInventory = [
   },
 ];
 
-export default function InterstateMovingGuide(): JSX.Element {
+export default function InterstateMovingGuide(): React.JSX.Element {
   const handlePrint = () => window.print();
 
   return (

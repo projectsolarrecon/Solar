@@ -1,5 +1,5 @@
 import { trackEvent } from "../../utils/analytics";
-import React from "react";
+
 import {
   Facebook,
   Twitter,

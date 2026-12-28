@@ -35,7 +35,7 @@ const sourceLinks = {
   usaGovPrisonerRecords: "https://www.usa.gov/prisoner-records",
 };
 
-export default function PrisonCommunicationMailVisitsMonitoring(): JSX.Element {
+export default function PrisonCommunicationMailVisitsMonitoring(): React.JSX.Element {
   const handlePrint = () => window.print();
 
   return (

@@ -5,7 +5,7 @@ import { BandHeader, Callout, PullQuote, Divider } from "../../components/solar"
 
 const linkCls = "text-blue-700 underline underline-offset-2 hover:text-blue-900";
 
-export default function WhenRoomLaughsPolicyFails(): JSX.Element {
+export default function WhenRoomLaughsPolicyFails(): React.JSX.Element {
   return (
     <BlogLayout
       title="When the Room Laughs, the Policy Fails"

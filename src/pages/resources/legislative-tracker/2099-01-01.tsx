@@ -273,7 +273,7 @@ function ContentBox({
 }
 
 function CopyButton({
-  text,
+
   copied,
   onCopy,
   label = "Copy message",
@@ -857,7 +857,7 @@ const watchlist: WatchItemData[] = [
   },
 ];
 
-export default function LegislativeTrackerMonthlyGoldenTemplate(): JSX.Element {
+export default function LegislativeTrackerMonthlyGoldenTemplate(): React.JSX.Element {
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const copyText = async (id: string, text: string) => {

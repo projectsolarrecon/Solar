@@ -34,7 +34,7 @@ const contextualAction: ContextualActionConfig = {
   },
 };
 
-export default function ChrisHansenPrimetimeSpectacleOfPunishment(): JSX.Element {
+export default function ChrisHansenPrimetimeSpectacleOfPunishment(): React.JSX.Element {
   return (
     <BlogLayout
       title="Why Don’t You Have a Seat? Chris Hansen, Primetime, and the Spectacle of Punishment"

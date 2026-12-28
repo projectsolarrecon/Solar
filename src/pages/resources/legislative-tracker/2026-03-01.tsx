@@ -1336,7 +1336,7 @@ const watchlist: WatchItemData[] = [
   },
 ];
 
-export default function LegislativeTrackerFebruary2026Update(): JSX.Element {
+export default function LegislativeTrackerFebruary2026Update(): React.JSX.Element {
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const copyText = async (id: string, text: string) => {

@@ -252,7 +252,7 @@ const InlineResourceLink = ({
   </a>
 );
 
-export default function ReentryChecklist(): JSX.Element {
+export default function ReentryChecklist(): React.JSX.Element {
   const handlePrint = () => window.print();
 
   return (

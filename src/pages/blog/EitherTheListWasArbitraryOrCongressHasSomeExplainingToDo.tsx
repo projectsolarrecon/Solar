@@ -41,7 +41,7 @@ const contextualAction: ContextualActionConfig = {
   jurisdiction: "Federal",
 };
 
-export default function EitherTheListWasArbitraryOrCongressHasSomeExplainingToDo(): JSX.Element {
+export default function EitherTheListWasArbitraryOrCongressHasSomeExplainingToDo(): React.JSX.Element {
   return (
     <BlogLayout
       title="Either the List Was Arbitrary, or Congress Has Some Explaining to Do"

@@ -53,7 +53,7 @@ const toolJumpLinkCls =
 const conceptHeadingCls =
   "mt-8 border-l-4 border-slate-400 pl-3 text-lg font-bold text-slate-900";
 
-export default function RiskAssessmentGuide(): JSX.Element {
+export default function RiskAssessmentGuide(): React.JSX.Element {
   const handlePrint = () => window.print();
 
   return (

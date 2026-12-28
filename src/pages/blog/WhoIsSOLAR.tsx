@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../../components/SEO';
 
-export default function WhoIsSOLAR(): JSX.Element {
+export default function WhoIsSOLAR(): React.JSX.Element {
   return (
     <div className="bg-white">
       <SEO 

@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import SEO from "../../components/SEO";
 
-export default function WhenEverythingIsViolent(): JSX.Element {
+export default function WhenEverythingIsViolent(): React.JSX.Element {
   return (
     <div className="bg-white">
       <SEO

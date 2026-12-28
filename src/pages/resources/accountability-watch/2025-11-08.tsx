@@ -1,6 +1,6 @@
 import React from "react";
 import { AnalyticsHelmet as Helmet } from "../../../components/AnalyticsHelmet";
-import { Scale, Shield, FileText, Quote, Info } from "lucide-react";
+import { Scale, Shield, FileText, Quote,  } from "lucide-react";
 import ShareBar from "../../../components/solar/ShareBar";
 
 /** =========================

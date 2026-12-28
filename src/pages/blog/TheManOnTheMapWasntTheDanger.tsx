@@ -40,7 +40,7 @@ const contextualAction: ContextualActionConfig = {
   },
 };
 
-export default function TheManOnTheMapWasntTheDanger(): JSX.Element {
+export default function TheManOnTheMapWasntTheDanger(): React.JSX.Element {
   return (
     <BlogLayout
       title="The Man on the Map Wasn’t the Danger"

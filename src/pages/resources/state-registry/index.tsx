@@ -8,7 +8,7 @@ import {
 } from "../../../components/solar";
 import StateRegistryHubList from "../../../components/solar/StateRegistryHubList";
 
-export default function RegistryHub(): JSX.Element {
+export default function RegistryHub(): React.JSX.Element {
   return (
     <GuideLayout
       title="U.S. Sex Offense Registry Hub"

@@ -208,10 +208,7 @@ const AccountabilityWatch2025_11_29: React.FC = () => {
                     <p>All defendants are presumed innocent unless and until proven guilty.</p>
                   </div>
                 </div>
-                <ShareBar
-                  title={pageTitle}
-                  url="https://solarcoalition.org/resources/accountability-watch/2025-11-29"
-                />
+                <ShareBar />
               </div>
             </div>
           </div>

@@ -10,7 +10,7 @@ import {
 
 const linkCls = "text-blue-700 underline underline-offset-2 hover:text-blue-900";
 
-export default function FiftyLawsZeroLogic(): JSX.Element {
+export default function FiftyLawsZeroLogic(): React.JSX.Element {
   return (
     <BlogLayout
       title="Fifty Laws, Zero Logic: How America’s Registry System Punishes Obedience"

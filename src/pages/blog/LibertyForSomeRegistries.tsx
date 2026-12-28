@@ -5,7 +5,7 @@ import { BandHeader, Callout, PullQuote, Divider } from "../../components/solar"
 
 const linkCls = "text-blue-700 underline underline-offset-2 hover:text-blue-900";
 
-export default function LibertyForSomeRegistries(): JSX.Element {
+export default function LibertyForSomeRegistries(): React.JSX.Element {
   return (
     <BlogLayout
       title="Liberty for Some: Registries and Lifelong Punishment as American Exceptionalism"

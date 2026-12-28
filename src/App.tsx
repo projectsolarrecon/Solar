@@ -31,7 +31,7 @@ import LegalRights from './pages/blog/LegalRights';
 import DangerousMyth from './pages/blog/DangerousMyth';
 import PrivateVsPublicDefender from './pages/blog/PrivateVsPublicDefender';
 import PleaVsTrial from './pages/blog/PleaVsTrial';
-import RegisterAllFelons from './pages/blog/RegisterAllFelons';
+
 import VigilantismRegistry from './pages/blog/VigilantismRegistry';
 import WhenSomeoneYouLoveIsAccused from './pages/blog/WhenSomeoneYouLoveIsAccused';
 import HiddenCostsRegistries from './pages/blog/HiddenCostsRegistries';
@@ -354,7 +354,7 @@ element={<TheRegistryTheCourtReviewedNoLongerExists />} />
   );
 }
 
-function WeeklyUpdateLoader(): JSX.Element {
+function WeeklyUpdateLoader(): React.JSX.Element {
   const { slug } = useParams();
   if (!slug) return <div className="p-6">Update not found.</div>;
 

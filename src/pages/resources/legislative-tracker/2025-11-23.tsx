@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+
 import SEO from '../../../components/SEO';
 
 // ===========================================
 // WEEKLY TRACKER — Week ending Nov 22 2025
 // ===========================================
 
-export default function LegislativeTracker_2025_11_23(): JSX.Element {
-  const [copied, setCopied] = useState<string | null>(null);
+export default function LegislativeTracker_2025_11_23(): React.JSX.Element {
+  const [, setCopied] = useState<string | null>(null);
 
   const handlePrint = () => {
     if (typeof window !== 'undefined') window.print();

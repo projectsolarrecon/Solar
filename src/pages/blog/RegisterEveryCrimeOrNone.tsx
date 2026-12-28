@@ -1070,7 +1070,7 @@ const articlePartFour = (
   </>
 );
 
-export default function RegisterEveryCrimeOrNone(): JSX.Element {
+export default function RegisterEveryCrimeOrNone(): React.JSX.Element {
   return (
     <BlogLayout
       title="Register Every Crime or None: The RECON Test for Public Registries"

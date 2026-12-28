@@ -40,7 +40,7 @@ const contextualAction: ContextualActionConfig = {
   },
 };
 
-function ArticlePartOne(): JSX.Element {
+function ArticlePartOne(): React.JSX.Element {
   return (
     <>
       <Callout variant="policy" title="TL;DR" icon="⚖️">
@@ -272,7 +272,7 @@ function ArticlePartOne(): JSX.Element {
   );
 }
 
-function ArticlePartTwo(): JSX.Element {
+function ArticlePartTwo(): React.JSX.Element {
   return (
     <>
       <BandHeader
@@ -561,7 +561,7 @@ function ArticlePartTwo(): JSX.Element {
   );
 }
 
-function ArticlePartThree(): JSX.Element {
+function ArticlePartThree(): React.JSX.Element {
   return (
     <>
       <BandHeader title="Why Is This Normal Only Here?" icon="⚖️" />
@@ -839,7 +839,7 @@ function ArticlePartThree(): JSX.Element {
   );
 }
 
-function ArticlePartFour(): JSX.Element {
+function ArticlePartFour(): React.JSX.Element {
   return (
     <>
       <BandHeader title="Data Sources" icon="📚" />
@@ -994,7 +994,7 @@ function ArticlePartFour(): JSX.Element {
   );
 }
 
-export default function TheCrimesWeMedicalize(): JSX.Element {
+export default function TheCrimesWeMedicalize(): React.JSX.Element {
   return (
     <BlogLayout
       title="The Crimes We Medicalize: Castration Laws, Arousal Testing, and the Separate System Built Around Sex Offenses"

@@ -69,7 +69,7 @@ const sourceLinks = {
 const linkClass =
   "font-semibold text-sky-700 underline decoration-sky-300 underline-offset-4 hover:text-sky-900";
 
-export default function RecidivismEvidenceGuide(): JSX.Element {
+export default function RecidivismEvidenceGuide(): React.JSX.Element {
   const handlePrint = () => window.print();
 
   return (
@@ -383,7 +383,7 @@ export default function RecidivismEvidenceGuide(): JSX.Element {
         <GuideSectionHeader id="treatment-change" number="11" title="Treatment, Change, and Desistance" subtitle="Risk is not fixed destiny. Structured intervention can change outcomes on average." />
         <GuideSectionCard>
           <GuideProse><p>Recidivism evidence should not be read as permanent fate. Structured intervention, age, offense-free time, and empirically relevant individual differences can all matter. The public-safety question is not only “What was the original label?” It is also “What has changed, and what does the best available evidence show now?”</p><p>The <a href={sourceLinks.treatmentMetaAnalysis.href} className={linkClass} target="_blank" rel="noreferrer">Schmucker and Lösel treatment-effectiveness meta-analysis</a> found lower average sexual recidivism among treated groups than comparison groups across eligible studies. The supported claim is restrained but important: treatment can reduce risk on average. It is not a guarantee for any one person.</p></GuideProse>
-          <PullQuoteBlock quote="Risk is not fixed destiny. The evidence supports individualized, change-aware thinking rather than permanent categorical assumptions." attribution="SOLAR evidence-literacy principle" />
+          <PullQuoteBlock attribution="SOLAR evidence-literacy principle">Risk is not fixed destiny. The evidence supports individualized, change-aware thinking rather than permanent categorical assumptions.</PullQuoteBlock>
           <GuideCallout tone="success" icon="🌱" title="The practical public-safety point"><p>Serious public-safety thinking should be individualized and change-aware. Treatment evidence, age patterns, offense-free time, and criminal-history differences all point away from permanent categorical assumptions.</p></GuideCallout>
         </GuideSectionCard>
 

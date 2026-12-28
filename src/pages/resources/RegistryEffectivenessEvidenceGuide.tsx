@@ -47,7 +47,7 @@ const linkCls =
 const navLinkCls =
   "rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950";
 
-export default function RegistryEffectivenessEvidenceGuide(): JSX.Element {
+export default function RegistryEffectivenessEvidenceGuide(): React.JSX.Element {
   const handlePrint = () => window.print();
 
   return (

@@ -5,7 +5,7 @@ import { BandHeader, Callout, PullQuote, Divider, ShareBar } from "../../compone
 
 const linkCls = "text-blue-700 underline underline-offset-2 hover:text-blue-900";
 
-export default function _Scaffold_Blog(): JSX.Element {
+export default function _Scaffold_Blog(): React.JSX.Element {
   return (
     <BlogLayout
       title="(Post Title Goes Here)"

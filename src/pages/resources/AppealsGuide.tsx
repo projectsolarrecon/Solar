@@ -132,7 +132,7 @@ const resourceLinks = [
   },
 ];
 
-export default function AppealsGuide(): JSX.Element {
+export default function AppealsGuide(): React.JSX.Element {
   const handlePrint = () => window.print();
 
   return (

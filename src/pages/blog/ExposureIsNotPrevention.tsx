@@ -38,7 +38,7 @@ const contextualAction: ContextualActionConfig = {
   },
 };
 
-export default function ExposureIsNotPrevention(): JSX.Element {
+export default function ExposureIsNotPrevention(): React.JSX.Element {
   return (
     <BlogLayout
       title="Exposure Is Not Prevention"

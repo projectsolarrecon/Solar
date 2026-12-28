@@ -167,7 +167,7 @@ const evidenceAndPracticeSources = [
   },
 ];
 
-const policyIssueCards = [
+const policyIssueCards: React.ComponentProps<typeof OverviewCards>["cards"] = [
   {
     eyebrow: "Registry expansion",
     title: "More people, longer terms, fewer off-ramps",
@@ -234,7 +234,7 @@ const policyIssueCards = [
   },
 ];
 
-export default function LegislativeAdvocacyGuide(): JSX.Element {
+export default function LegislativeAdvocacyGuide(): React.JSX.Element {
   const handlePrint = () => window.print();
 
   return (

@@ -240,7 +240,7 @@ const sourceInventory = [
   },
 ];
 
-export default function HighProfileCaseAnalysis(): JSX.Element {
+export default function HighProfileCaseAnalysis(): React.JSX.Element {
   const handlePrint = () => window.print();
 
   return (

@@ -68,7 +68,7 @@ const sourceLinks = [
   },
 ];
 
-export default function ChildrenDisclosureToolkit(): JSX.Element {
+export default function ChildrenDisclosureToolkit(): React.JSX.Element {
   const handlePrint = () => window.print();
 
   return (
@@ -402,63 +402,63 @@ export default function ChildrenDisclosureToolkit(): JSX.Element {
 
           <ScriptBox
             title="Preschool children, roughly ages 3–5"
-            tone="soft"
+            tone="neutral"
             context="Use very short sentences. Young children need reassurance and routine more than explanation."
             script={`Daddy cannot live at home right now because of a serious grown-up problem.\n\nYou did not cause this. You are safe. You are loved.\n\nWe are going to have dinner, read a story, and I will answer more questions when you have them.`}
           />
 
           <ScriptBox
             title="Elementary children, roughly ages 6–10"
-            tone="soft"
+            tone="neutral"
             context="Children this age may ask the same question many times. Repetition can be part of feeling safe."
             script={`Mom is in legal trouble because adults believe she broke an important rule.\n\nI do not have every answer yet, but I will tell you the truth in words you can understand.\n\nThis is not your fault. You are safe, and you are loved.`}
           />
 
           <ScriptBox
             title="Middle school children, roughly ages 11–13"
-            tone="soft"
+            tone="neutral"
             context="Use clearer language while still protecting them from adult details."
             script={`Uncle has a serious legal situation and has to follow rules from the court.\n\nYou may feel confused, embarrassed, angry, loyal, worried, or unsure what to think. Those feelings are allowed.\n\nYou can ask me questions. If I do not know the answer, I will say that instead of guessing.`}
           />
 
           <ScriptBox
             title="Teenagers, roughly ages 14–18"
-            tone="soft"
+            tone="neutral"
             context="Teens may already know partial information from school, social media, court pages, news, or peers."
             script={`Your dad is dealing with a serious legal situation connected to sexual boundaries, safety, and choices adults are responsible for.\n\nThis may affect visits, school events, privacy, and how our family handles questions from other people.\n\nYou do not have to protect my feelings. I will listen, and we can keep talking as you have more questions.`}
           />
 
           <ScriptBox
             title="When there has been a conviction"
-            tone="soft"
+            tone="neutral"
             context="Use only when it is accurate. This gives older children and teens clearer language without graphic detail."
             script={`They were convicted of breaking a law about sexual behavior and safety.\n\nThat is serious, and it is okay to have strong feelings about it.\n\nYou are not responsible for what happened, for fixing it, or for deciding today how you will feel forever.`}
           />
 
           <ScriptBox
             title="Young adults"
-            tone="soft"
+            tone="neutral"
             context="Adult children may need more direct information and room to set their own boundaries."
             script={`Here is what I know, and here is what I still do not know.\n\nYou may have strong feelings, and you do not have to decide everything today.\n\nI want to keep communication open, but I will respect your boundaries and your need for support outside the family.`}
           />
 
           <ScriptBox
             title="When you do not know the answer yet"
-            tone="soft"
+            tone="neutral"
             context="Use this instead of guessing, promising an outcome, or making the child carry uncertainty."
             script={`That is a fair question. I do not know the answer yet.\n\nI am going to ask the right person and write down what they say.\n\nWhen I know more, I will tell you what I can in words that make sense for you.`}
           />
 
           <ScriptBox
             title="When someone at school or online has heard something"
-            tone="soft"
+            tone="neutral"
             context="Use this when the child is facing gossip, stigma, registry searches, or partial information from others."
             script={`I am sorry you had to hear that from someone else.\n\nSome of what people say may be wrong, incomplete, or said in a hurtful way.\n\nYou can bring questions to me. You do not have to explain our family to everyone, and you are allowed to ask for help if someone is being cruel.`}
           />
 
           <ScriptBox
             title="When a no-contact or limited-contact rule exists"
-            tone="soft"
+            tone="neutral"
             context="Use only if it is accurate for the situation. Do not blame the child or promise the rule will change."
             script={`There is a rule right now that limits contact. That rule is for adults to follow.\n\nYou did not cause it, and it is not your job to fix it.\n\nWe will follow the rule carefully, and we will keep taking care of you while the adults work through what happens next.`}
           />
@@ -576,7 +576,7 @@ export default function ChildrenDisclosureToolkit(): JSX.Element {
 
           <ScriptBox
             title="Boundary phrase for relatives"
-            tone="soft"
+            tone="neutral"
             context="Use this when people press for details or talk about the case around children."
             script={`We are not discussing details around the kids.\n\nRight now we are focused on keeping them safe, steady, and loved.\n\nIf you want to help, practical support is welcome. Gossip, pressure, and harsh comments around the children are not.`}
           />
@@ -858,7 +858,7 @@ export default function ChildrenDisclosureToolkit(): JSX.Element {
 
           <ScriptBox
             title="Repair after a missed expectation"
-            tone="soft"
+            tone="neutral"
             context="Use this when a call, visit, event, or promise falls through."
             script={`I said something would happen, and it did not happen.\n\nI can see how that hurt or disappointed you.\n\nI am sorry. Here is what I know now, and here is the next small thing I can do.`}
           />

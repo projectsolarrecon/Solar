@@ -11,7 +11,7 @@ import {
 const linkCls =
   "text-blue-700 underline underline-offset-2 hover:text-blue-900";
 
-export default function FollowTheMoney(): JSX.Element {
+export default function FollowTheMoney(): React.JSX.Element {
   return (
     <BlogLayout
       title="Follow the Money: How the Criminal Justice System Profits from Sex Offense Policy"

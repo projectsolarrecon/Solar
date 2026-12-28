@@ -40,7 +40,7 @@ const contextualAction: ContextualActionConfig = {
   },
 };
 
-export default function AdamWalshAct20YearsResults(): JSX.Element {
+export default function AdamWalshAct20YearsResults(): React.JSX.Element {
   return (
     <BlogLayout
       title="20 Years In, What Has the Adam Walsh Act Achieved? We Wish We Could Tell You."

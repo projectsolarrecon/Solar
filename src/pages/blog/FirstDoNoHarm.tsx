@@ -5,9 +5,8 @@ import BandHeader from "../../components/solar/BandHeader";
 import Callout from "../../components/solar/Callout";
 import PullQuote from "../../components/solar/PullQuote";
 // If you don't have a shared SourceList yet, keep a styled <ul> instead.
-import SEO from "../../components/SEO"; // BlogLayout already uses SEO, but we keep import available if needed.
 
-export default function FirstDoNoHarm(): JSX.Element {
+export default function FirstDoNoHarm(): React.JSX.Element {
   return (
     <BlogLayout
       title="First, Do No Harm — White Coats, Comfort Blankets, and the Betrayal of Trust | The SOLAR Project"

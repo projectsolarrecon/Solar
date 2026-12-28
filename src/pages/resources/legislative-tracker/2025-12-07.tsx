@@ -325,7 +325,7 @@ function WatchItem({
   );
 }
 
-export default function LegislativeTracker_2025_12_07(): JSX.Element {
+export default function LegislativeTracker_2025_12_07(): React.JSX.Element {
   const [copied, setCopied] = useState<string | null>(null);
 
   const handlePrint = () => {

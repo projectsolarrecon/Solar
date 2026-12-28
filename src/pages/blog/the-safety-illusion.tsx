@@ -1,11 +1,11 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import BlogLayout from "../../components/layouts/BlogLayout";
-import { BandHeader, Callout, PullQuote, Divider } from "../../components/solar";
+import { BandHeader,   Divider } from "../../components/solar";
 
 const linkCls = "text-blue-700 underline underline-offset-2 hover:text-blue-900";
 
-export default function TheSafetyIllusion(): JSX.Element {
+export default function TheSafetyIllusion(): React.JSX.Element {
   return (
     <BlogLayout
       title="The Safety Illusion: What Uber’s Background Checks Reveal About Who We Actually Protect — and Who We Don’t"

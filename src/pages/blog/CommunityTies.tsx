@@ -45,7 +45,7 @@ function PullQuote({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function CommunityTies(): JSX.Element {
+export default function CommunityTies(): React.JSX.Element {
   return (
     <BlogLayout
       title="Community Ties: When Employers Become the Danger"

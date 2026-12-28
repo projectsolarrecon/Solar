@@ -8,7 +8,7 @@ import {
   GuideProse,
   GuideCallout,
   GuideIntro,
-  SoftDivider,
+
   QuickStartPanel,
   GuideChecklist,
   ScriptBox,
@@ -129,7 +129,7 @@ const rightsByStage = [
   },
 ];
 
-export default function KnowYourRights(): JSX.Element {
+export default function KnowYourRights(): React.JSX.Element {
   const handlePrint = () => window.print();
 
   return (

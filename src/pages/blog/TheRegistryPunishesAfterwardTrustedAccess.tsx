@@ -40,7 +40,7 @@ const contextualAction: ContextualActionConfig = {
   },
 };
 
-export default function TheRegistryPunishesAfterwardTrustedAccess(): JSX.Element {
+export default function TheRegistryPunishesAfterwardTrustedAccess(): React.JSX.Element {
   return (
     <BlogLayout
       title="The Registry Punishes Afterward. It Does Not See Trusted Access Coming."

@@ -998,7 +998,7 @@ const actionCenterItems: ActionLink[] = [
   missouriAction,
 ];
 
-export default function LegislativeTrackerMay2026Update(): JSX.Element {
+export default function LegislativeTrackerMay2026Update(): React.JSX.Element {
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const copyText = async (id: string, text: string) => {

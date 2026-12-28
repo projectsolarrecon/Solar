@@ -1140,7 +1140,7 @@ const actionCenterItems: ActionLink[] = [
       "Please review Colorado’s adult SVP designation and lifetime-registration framework. Any public-notification system should include accurate risk assessment, meaningful individualized review, and a realistic path to relief when a person no longer presents the same risk.",
   },
 ];
-export default function LegislativeTrackerApril2026Update(): JSX.Element {
+export default function LegislativeTrackerApril2026Update(): React.JSX.Element {
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const copyText = async (id: string, text: string) => {

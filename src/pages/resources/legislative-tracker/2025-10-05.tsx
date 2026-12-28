@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+
 import SEO from '../../../components/SEO';
 
 // 👇 Component name must match file
-export default function LegislativeTracker_2025_10_05(): JSX.Element {
-  const [copied, setCopied] = useState<string | null>(null);
+export default function LegislativeTracker_2025_10_05(): React.JSX.Element {
+  const [, setCopied] = useState<string | null>(null);
 
   const handlePrint = () => {
     if (typeof window !== 'undefined') window.print();

@@ -76,7 +76,7 @@ function ExternalGuideLink({
 }: {
   href: string;
   children: React.ReactNode;
-}): JSX.Element {
+}): React.JSX.Element {
   return (
     <a
       href={href}
@@ -95,7 +95,7 @@ function InternalGuideLink({
 }: {
   to: string;
   children: React.ReactNode;
-}): JSX.Element {
+}): React.JSX.Element {
   return (
     <Link to={to} className={inlineLinkClass}>
       {children}
@@ -243,7 +243,7 @@ const sources = [
   },
 ];
 
-export default function ScamsExtortionDoxxingHarassmentSurvivalGuide(): JSX.Element {
+export default function ScamsExtortionDoxxingHarassmentSurvivalGuide(): React.JSX.Element {
   const handlePrint = () => window.print();
 
   return (

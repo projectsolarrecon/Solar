@@ -11,7 +11,7 @@ import {
 const linkCls =
   "text-blue-700 underline underline-offset-2 hover:text-blue-900";
 
-export default function HighProfileCasesConclusion(): JSX.Element {
+export default function HighProfileCasesConclusion(): React.JSX.Element {
   return (
     <BlogLayout
       title="The Registry Is Working Exactly as Designed"

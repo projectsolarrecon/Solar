@@ -44,7 +44,7 @@ const contextualAction: ContextualActionConfig = {
   jurisdiction: "Federal",
 };
 
-export default function NotYouDOJIndividualizedJustice(): JSX.Element {
+export default function NotYouDOJIndividualizedJustice(): React.JSX.Element {
   return (
     <BlogLayout
       title="Not You: DOJ Discovers Individualized Justice—Except for Registered People"

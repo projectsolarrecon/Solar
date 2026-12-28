@@ -209,7 +209,7 @@ const languageTerms = [
   },
 ];
 
-export default function PrisonDosAndDontsGuide(): JSX.Element {
+export default function PrisonDosAndDontsGuide(): React.JSX.Element {
   const handlePrint = () => window.print();
 
   return (

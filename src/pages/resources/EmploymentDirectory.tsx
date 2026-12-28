@@ -95,7 +95,7 @@ const sourceLinks = {
   randstadJobs: "https://www.randstadusa.com/jobs/",
 };
 
-export default function EmploymentDirectory(): JSX.Element {
+export default function EmploymentDirectory(): React.JSX.Element {
   const handlePrint = () => { trackEvent("solar_print"); window.print(); };
 
   return (

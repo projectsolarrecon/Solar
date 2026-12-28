@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, {  useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../../../components/SEO';
 
@@ -37,7 +37,7 @@ export const teasers = {
   ],
 };
 
-export default function Update_2025_08_30(): JSX.Element {
+export default function Update_2025_08_30(): React.JSX.Element {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const copyText = async (id: string, text: string) => {
     try {

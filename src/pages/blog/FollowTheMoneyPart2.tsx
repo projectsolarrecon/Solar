@@ -11,7 +11,7 @@ import {
 const linkCls =
   "text-blue-700 underline underline-offset-2 hover:text-blue-900";
 
-export default function FollowTheMoneyPart2(): JSX.Element {
+export default function FollowTheMoneyPart2(): React.JSX.Element {
   return (
     <BlogLayout
       title="Fees, Fines, and Families: The Hidden Cost of “Compliance”"

@@ -1,20 +1,10 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React from 'react';
+
 import SEO from '../../../components/SEO';
 
-export default function LegislativeTracker_2025_09_14(): JSX.Element {
-  const [copied, setCopied] = useState<string | null>(null);
-
+export default function LegislativeTracker_2025_09_14(): React.JSX.Element {
   const handlePrint = () => {
     if (typeof window !== 'undefined') window.print();
-  };
-
-  const copy = async (text: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(text);
-      setTimeout(() => setCopied(null), 1200);
-    } catch {/* no-op */}
   };
 
   return (

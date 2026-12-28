@@ -10,7 +10,7 @@ import {
 
 const linkCls = "text-blue-700 underline underline-offset-2 hover:text-blue-900";
 
-export default function FollowTheMoneyPart4(): JSX.Element {
+export default function FollowTheMoneyPart4(): React.JSX.Element {
   return (
     <BlogLayout
       title="Follow the Money, Part 4 — Cashing In on Captivity: How America Turned Incarceration into a Growth Industry"

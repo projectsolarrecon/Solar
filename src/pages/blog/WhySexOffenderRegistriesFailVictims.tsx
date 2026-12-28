@@ -10,7 +10,7 @@ import {
 
 const linkCls = "text-blue-700 underline underline-offset-2 hover:text-blue-900";
 
-export default function WhySexOffenderRegistriesFailVictims(): JSX.Element {
+export default function WhySexOffenderRegistriesFailVictims(): React.JSX.Element {
   return (
     <BlogLayout
       title="Why Sex Offender Registries Fail Victims"

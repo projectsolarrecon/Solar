@@ -2,7 +2,7 @@
 import { Link } from "react-router-dom";
 import SEO from "../../components/SEO";
 
-export default function HiddenCostsRegistries(): JSX.Element {
+export default function HiddenCostsRegistries(): React.JSX.Element {
   return (
     <div className="bg-white">
       <SEO 

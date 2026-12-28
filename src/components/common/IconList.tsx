@@ -6,7 +6,7 @@ import {
   Archive,
   ArrowDownUp,
   ArrowRight,
-  BadgeCheck,
+
   Banknote,
   Bell,
   BookOpen,
@@ -33,7 +33,7 @@ import {
   FolderOpen,
   Gavel,
   HandCoins,
-  Handshake,
+
   HeartHandshake,
   HelpCircle,
   Home,
@@ -41,10 +41,10 @@ import {
   Hourglass,
   IdCard,
   Landmark,
-  Laptop,
+
   Library,
   LifeBuoy,
-  Lightbulb,
+
   Link as LinkIcon,
   ListChecks,
   Lock,
@@ -73,7 +73,7 @@ import {
   ShieldCheck,
   ShieldQuestion,
   ShoppingBasket,
-  Smartphone,
+
   Stethoscope,
   Target,
   TrainFront,
@@ -324,13 +324,17 @@ const toneStyles: Record<
   },
 };
 
+function isIconName(name: string): name is IconListIconName {
+  return Object.prototype.hasOwnProperty.call(iconMap, name);
+}
+
 function RenderIcon({ icon }: { icon?: IconListIconName | React.ReactNode }) {
   if (!icon) {
     return <CheckCircle2 aria-hidden="true" className="h-4 w-4" />;
   }
 
   if (typeof icon === "string") {
-    const Icon = iconMap[icon] ?? CheckCircle2;
+    const Icon = isIconName(icon) ? iconMap[icon] : CheckCircle2;
     return <Icon aria-hidden="true" className="h-4 w-4" />;
   }
 

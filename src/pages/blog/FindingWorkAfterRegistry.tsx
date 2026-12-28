@@ -2,7 +2,7 @@
 import { Link } from 'react-router-dom';
 import SEO from '../../components/SEO';
 
-export default function FindingWorkAfterRegistry(): JSX.Element {
+export default function FindingWorkAfterRegistry(): React.JSX.Element {
   return (
     <div className="min-h-screen bg-slate-50">
       <SEO 

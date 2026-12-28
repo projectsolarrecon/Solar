@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../../components/SEO';
 
-export default function CustodyWithoutCages(): JSX.Element {
+export default function CustodyWithoutCages(): React.JSX.Element {
   return (
     <div className="min-h-screen bg-white">
       <SEO 

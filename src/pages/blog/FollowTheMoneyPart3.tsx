@@ -10,7 +10,7 @@ import {
 
 const linkCls = "text-blue-700 underline underline-offset-2 hover:text-blue-900";
 
-export default function FollowTheMoneyPart3(): JSX.Element {
+export default function FollowTheMoneyPart3(): React.JSX.Element {
   return (
     <BlogLayout
       title="Shackled for Profit: How Surveillance Became the New Prison Wall"

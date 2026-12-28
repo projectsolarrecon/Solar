@@ -10,7 +10,7 @@ import {
 
 const linkCls = "text-blue-700 underline underline-offset-2 hover:text-blue-900";
 
-export default function WelcomeToTheNeighborhood(): JSX.Element {
+export default function WelcomeToTheNeighborhood(): React.JSX.Element {
   return (
     <BlogLayout
       title="Welcome to the Neighborhood"

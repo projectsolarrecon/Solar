@@ -52,7 +52,7 @@ const sourceLinks = {
   ftcPaydayLoans: "https://consumer.ftc.gov/node/77512",
 };
 
-export default function FinancialPlanningGuide(): JSX.Element {
+export default function FinancialPlanningGuide(): React.JSX.Element {
   const handlePrint = () => window.print();
 
   const linkClass =

@@ -163,7 +163,7 @@ function ShareBar() {
   const shareText = `${pageMeta.title} — The SOLAR Project`;
 
   async function handleShare() {
-    if (typeof navigator !== "undefined" && "share" in navigator) {
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
       await navigator.share({
         title: pageMeta.title,
         text: shareText,

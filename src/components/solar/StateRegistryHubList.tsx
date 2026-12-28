@@ -25,12 +25,8 @@ const LIVE_STATE_CODES = new Set([
   "sd","tn","tx","ut","vt","va","wa","wv","wi","wy"
 ]);
 
-// Keep URL slugs consistent with your dynamic state page route
-function toSlug(name: string) {
-  return name.toLowerCase().replace(/\s+/g, "-");
-}
 
-export default function StateRegistryHubList(): JSX.Element {
+export default function StateRegistryHubList(): React.JSX.Element {
   const [search, setSearch] = useState("");
 
   // The data directory also contains two-letter preview/scaffold files. Load the

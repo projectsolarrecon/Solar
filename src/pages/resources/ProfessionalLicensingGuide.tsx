@@ -29,7 +29,7 @@ import {
   GuideProse,
   GuideCallout,
   GuideIntro,
-  PullQuoteBlock,
+
   SoftDivider,
   QuickStartPanel,
   GuideChecklist,
@@ -75,7 +75,7 @@ const sourceLinks = {
     "https://www.nhanow.com/certification/nha-certifications/certified-phlebotomy-technician-(cpt)",
 };
 
-export default function ProfessionalLicensingGuide(): JSX.Element {
+export default function ProfessionalLicensingGuide(): React.JSX.Element {
   const handlePrint = () => window.print();
 
   return (

@@ -39,7 +39,7 @@ const sourceTypeLabels = {
   "accountability-watch": "Accountability Watch",
 } as const;
 
-export default function AdvocacyActionHub(): JSX.Element {
+export default function AdvocacyActionHub(): React.JSX.Element {
   const [searchParams, setSearchParams] = useSearchParams();
   const contextualAction = useMemo(
     () => parseContextualActionParams(searchParams),

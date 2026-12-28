@@ -47,7 +47,7 @@ const sourceLinks = {
   acsol: "https://all4consolaws.org/",
 };
 
-export default function FamilySupportGuide(): JSX.Element {
+export default function FamilySupportGuide(): React.JSX.Element {
   const handlePrint = () => window.print();
 
   return (
